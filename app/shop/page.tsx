@@ -28,7 +28,7 @@ function ShopInner() {
     return l;
   }, [products, q, cat, sort, maxPrice, inStock]);
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-4 py-5 flex gap-5">
+    <div className="max-w-7xl w-full mx-auto px-3 sm:px-4 py-5 flex gap-5 overflow-x-clip">
       <aside className="hidden md:block w-60 shrink-0 bg-white rounded-2xl border border-gray-200 p-4 h-fit hover:shadow-xl transition-shadow">
         <h2 className="font-black text-rovi-950">Filters</h2>
         <h3 className="font-bold text-sm mt-4 mb-1">Category</h3>
@@ -44,11 +44,11 @@ function ShopInner() {
       </aside>
       <div className="flex-1 min-w-0">
         <div className="bg-white rounded-2xl border border-gray-200 p-3 flex flex-wrap gap-2 items-center hover:shadow-lg transition-shadow">
-          <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search medicines..." className="flex-1 min-w-[160px] border rounded-lg px-3 py-2 text-sm" />
-          <select value={cat} onChange={e => setCat(e.target.value)} className="md:hidden border rounded-lg px-2 py-2 text-sm">
+          <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search medicines..." className="flex-1 min-w-0 w-full sm:w-auto border rounded-lg px-3 py-2 text-sm" />
+          <select value={cat} onChange={e => setCat(e.target.value)} className="md:hidden flex-1 min-w-0 border rounded-lg px-2 py-2 text-sm">
             <option value="">All categories</option>{CATEGORIES.map(c => <option key={c}>{c}</option>)}
           </select>
-          <select value={sort} onChange={e => setSort(e.target.value)} className="border rounded-lg px-2 py-2 text-sm font-semibold">
+          <select value={sort} onChange={e => setSort(e.target.value)} className="flex-1 sm:flex-none min-w-0 border rounded-lg px-2 py-2 text-sm font-semibold">
             <option value="popular">Most popular</option><option value="deals">Biggest deals</option>
             <option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option>
             <option value="newest">Newest</option>
@@ -57,7 +57,7 @@ function ShopInner() {
         <h1 className="font-black text-xl text-rovi-950 mt-4">{cat || "All Products"} <span className="text-sm text-gray-500 font-semibold">({list.length} items · demo prices)</span></h1>
         {list.length === 0
           ? <div className="bg-white rounded-2xl border p-10 text-center mt-4"><SearchX className="w-12 h-12 text-rovi-800 mx-auto" strokeWidth={1.5} /><p className="font-bold mt-2">No products match your search.</p><p className="text-sm text-gray-600">Try another name, or ask our pharmacist — we may stock it in store.</p></div>
-          : <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 mt-4">{list.map(p => <ProductCard key={p.slug} p={p} />)}</div>}
+          : <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3 mt-4">{list.map(p => <ProductCard key={p.slug} p={p} />)}</div>}
       </div>
     </div>
   );

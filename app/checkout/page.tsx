@@ -36,19 +36,19 @@ function CheckoutInner() {
   };
   const input = "mt-1 w-full border rounded-lg px-3 py-2.5 text-sm";
   return (
-    <form onSubmit={submit} className="max-w-6xl mx-auto px-3 sm:px-4 py-5 grid lg:grid-cols-3 gap-5">
-      <div className="lg:col-span-2 space-y-4">
+    <form onSubmit={submit} className="max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="lg:col-span-2 space-y-4 min-w-0 w-full">
         <h1 className="font-black text-2xl text-rovi-950">Checkout</h1>
-        <section className="bg-white rounded-2xl border border-gray-200 p-5 hover:shadow-xl transition-shadow">
+        <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 hover:shadow-xl transition-shadow max-w-full">
           <h2 className="font-black">1 · Your details</h2>
           <div className="grid sm:grid-cols-2 gap-3 mt-3">
             <label className="text-sm font-semibold">Full name<input required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className={input} /></label>
             <label className="text-sm font-semibold">Phone number<input required value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} placeholder="+234 ..." className={input} /></label>
           </div>
         </section>
-        <section className="bg-white rounded-2xl border border-gray-200 p-5 hover:shadow-xl transition-shadow">
+        <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 hover:shadow-xl transition-shadow max-w-full">
           <h2 className="font-black">2 · Pickup or delivery</h2>
-          <div className="grid grid-cols-2 gap-3 mt-3">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 mt-3">
             {(["pickup", "delivery"] as const).map(m => (
               <button type="button" key={m} onClick={() => setMethod(m)}
                 className={`rounded-xl border-2 p-4 font-black capitalize transition hover:shadow-lg hover:-translate-y-0.5 ${method === m ? "border-rovi-700 bg-rovi-50 text-rovi-900" : "border-gray-200 text-gray-600"}`}>
@@ -68,7 +68,7 @@ function CheckoutInner() {
             <label className="block text-sm font-semibold mt-4">Delivery address (Makurdi)<textarea required rows={3} value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} className={input} placeholder="House/street, area, landmark" /></label>
           )}
         </section>
-        <section className="bg-white rounded-2xl border border-gray-200 p-5 hover:shadow-xl transition-shadow">
+        <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 hover:shadow-xl transition-shadow max-w-full">
           <h2 className="font-black">3 · Payment (demo)</h2>
           <p className="text-sm text-gray-600 mt-1">This proposal site uses a <b>demo payment step</b> — no real card is charged. A live launch connects Paystack/Flutterwave with server-side verification.</p>
           {err && <p className="text-red-600 text-sm font-bold mt-3">{err}</p>}
@@ -77,7 +77,7 @@ function CheckoutInner() {
           </button>
         </section>
       </div>
-      <aside className="bg-white rounded-2xl border border-gray-200 p-5 h-fit hover:shadow-xl transition-shadow">
+      <aside className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 h-fit w-full min-w-0 max-w-full hover:shadow-xl transition-shadow">
         <h2 className="font-black text-lg text-rovi-950">Order Summary</h2>
         <p className="text-xs text-gray-500 mt-1">You can edit your cart here — quantities and totals update instantly.</p>
         <ul className="text-sm space-y-3 mt-3">
@@ -87,7 +87,7 @@ function CheckoutInner() {
               <img src={l.product.image} alt={l.product.name} width={56} height={56} loading="eager" className="w-14 h-14 object-contain bg-white rounded-lg shrink-0" />
               <div className="flex-1 min-w-0">
                 <div className="flex justify-between gap-2">
-                  <span className="font-semibold leading-snug">{l.product.name}{l.product.rx ? " (Rx)" : ""}</span>
+                  <span className="font-semibold leading-snug break-words min-w-0">{l.product.name}{l.product.rx ? " (Rx)" : ""}</span>
                   <b className="shrink-0">{fmt(l.product.price * l.qty)}</b>
                 </div>
                 <div className="text-xs text-gray-500">{fmt(l.product.price)} each</div>
@@ -98,7 +98,7 @@ function CheckoutInner() {
                   <button type="button" aria-label={`Increase quantity of ${l.product.name}`} onClick={() => setQty(l.slug, l.qty + 1)}
                     className="w-7 h-7 grid place-items-center rounded-lg border border-gray-300 hover:border-rovi-600 hover:text-rovi-800 transition active:scale-95"><Plus className="w-4 h-4" /></button>
                   <button type="button" aria-label={`Remove ${l.product.name} from cart`} onClick={() => removeFromCart(l.slug)}
-                    className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-red-600 hover:text-red-800 transition"><Trash2 className="w-4 h-4" />Remove</button>
+                    className="ml-auto shrink-0 inline-flex items-center gap-1 text-xs font-bold text-red-600 hover:text-red-800 transition"><Trash2 className="w-4 h-4" />Remove</button>
                 </div>
               </div>
             </li>

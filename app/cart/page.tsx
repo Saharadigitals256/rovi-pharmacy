@@ -15,13 +15,13 @@ export default function Cart() {
       <Link href="/shop" className="inline-block mt-4 bg-rovi-800 text-white font-bold px-6 py-3 rounded-lg hover:bg-rovi-600 transition">Start shopping</Link>
     </div>);
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-4 py-5 grid lg:grid-cols-3 gap-5">
+    <div className="max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 grid grid-cols-1 lg:grid-cols-3 gap-5">
       <div className="lg:col-span-2 space-y-3">
         <h1 className="font-black text-2xl text-rovi-950">Cart ({cart.length} item{cart.length > 1 ? "s" : ""})</h1>
         {t.lines.map(l => (
           <div key={l.slug} className="bg-white rounded-2xl border border-gray-200 p-3 flex gap-3 items-center transition hover:shadow-xl hover:-translate-y-0.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={l.product.image} alt={l.product.name} className="w-20 h-20 object-contain" />
+            <img src={l.product.image} alt={l.product.name} className="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0" />
             <div className="flex-1 min-w-0">
               <Link href={`/product/${l.slug}`} className="font-bold text-sm hover:text-rovi-800">{l.product.name}</Link>
               {l.product.rx && <span className="ml-2 bg-rovi-900 text-white text-[10px] font-black px-1.5 py-0.5 rounded">Rx</span>}

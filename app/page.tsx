@@ -22,12 +22,12 @@ function Hero() {
   }, [paused]);
   const s = SLIDES[i];
   return (
-    <div className={`relative flex-1 rounded-2xl overflow-hidden bg-gradient-to-br ${s.bg} text-white min-h-[300px] flex items-center transition-shadow hover:shadow-2xl`}
+    <div className={`relative flex-1 min-w-0 w-full rounded-2xl overflow-hidden bg-gradient-to-br ${s.bg} text-white min-h-[250px] sm:min-h-[300px] flex items-center transition-shadow hover:shadow-2xl`}
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onTouchStart={e => { touchX.current = e.touches[0].clientX; setPaused(true); }}
       onTouchEnd={e => { if (touchX.current !== null) { const d = e.changedTouches[0].clientX - touchX.current; if (Math.abs(d) > 40) setI(v => (v + (d < 0 ? 1 : SLIDES.length - 1)) % SLIDES.length); } touchX.current = null; }}>
-      <div className="p-6 sm:p-10 max-w-xl">
-        <h1 className="text-3xl sm:text-4xl font-black leading-tight">{s.title}</h1>
+      <div className="p-5 pr-12 sm:p-10 max-w-xl min-w-0">
+        <h1 className="text-2xl sm:text-4xl font-black leading-tight break-words">{s.title}</h1>
         <p className="mt-3 text-mint">{s.sub}</p>
         {s.href === "#consult"
           ? <button onClick={() => window.dispatchEvent(new Event("rovi-consult"))} className="mt-5 bg-white text-rovi-900 font-black px-6 py-3 rounded-lg hover:scale-105 active:scale-95 transition">{s.cta}</button>
@@ -67,12 +67,12 @@ function FlashSales() {
           <button aria-label="Slide Flash Sales right" onClick={() => ref.current?.scrollBy({ left: 640, behavior: "smooth" })} className="w-8 h-8 rounded-full bg-white text-red-700 grid place-items-center hover:scale-110 transition"><ChevronRight className="w-4 h-4" /></button>
         </div>
       </div>
-      <div ref={ref} className="flex gap-3 overflow-x-auto scroll-smooth p-4 snap-x">
+      <div ref={ref} className="flex gap-3 overflow-x-auto scroll-smooth p-3 sm:p-4 snap-x max-w-full">
         {deals.map(p => {
           const stock = p.stockHighLevel + p.stockPlaza;
           const pct = Math.min(95, Math.max(8, 100 - stock));
           return (
-            <div key={p.slug} className="w-52 shrink-0 snap-start">
+            <div key={p.slug} className="w-[68vw] max-w-52 sm:w-52 shrink-0 snap-start">
               <ProductCard p={p} />
               <div className="mt-2">
                 <div className="h-2 rounded-full bg-orange-100 overflow-hidden"><div className="h-full bg-orange-500 rounded-full" style={{ width: pct + "%" }} /></div>
@@ -94,8 +94,8 @@ export default function Home() {
   const alsoViewed = byPop.slice(12, 24);
   const catImage = (c: string) => products.find(p => p.category === c)?.image || "";
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-4">
-      <div className="flex gap-4 mt-4">
+    <div className="max-w-7xl w-full mx-auto px-3 sm:px-4 overflow-x-clip">
+      <div className="flex gap-4 mt-4 max-w-full">
         <aside className="hidden lg:block w-60 shrink-0 bg-white rounded-2xl border border-gray-200 p-3 h-fit hover:shadow-xl transition-shadow">
           <h2 className="font-black text-rovi-950 px-2 pb-2">Categories</h2>
           {CATEGORIES.map(c => (
@@ -117,7 +117,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 mt-4">
         {[{ Icon: BadgeCheck, t: "Genuine Products", s: "Sourced from registered suppliers" }, { Icon: Lock, t: "Secure Payments", s: "Demo checkout on this proposal" }, { Icon: Store, t: "Store Pickup", s: "QR ticket, fast collection" }, { Icon: MessageCircle, t: "Professional Support", s: "Pharmacist guidance daily" }].map(({ Icon, t, s }) => (
           <div key={t} className="bg-white rounded-2xl border border-gray-200 p-4 transition hover:shadow-xl hover:-translate-y-1">
             <Icon className="w-7 h-7 text-rovi-800" strokeWidth={1.75} /><div className="font-black text-rovi-950 text-sm mt-1">{t}</div><p className="text-xs text-gray-600">{s}</p>
@@ -127,14 +127,14 @@ export default function Home() {
 
       <FlashSales />
 
-      <section className="bg-white rounded-2xl border border-gray-200 p-5 my-6 hover:shadow-xl transition-shadow">
+      <section className="bg-white rounded-2xl border border-gray-200 p-3 sm:p-5 my-6 max-w-full overflow-hidden hover:shadow-xl transition-shadow">
         <h2 className="text-xl font-black text-rovi-950 text-center">Shop by Category</h2>
         <div className="flex flex-wrap justify-center gap-4 mt-4">
           {CATEGORIES.map(c => (
-            <Link key={c} href={`/shop?category=${encodeURIComponent(c)}`} className="group w-32 text-center">
+            <Link key={c} href={`/shop?category=${encodeURIComponent(c)}`} className="group w-[29%] max-w-32 sm:w-32 text-center">
               <span className="block bg-rovi-50 rounded-2xl border border-gray-200 overflow-hidden transition group-hover:shadow-xl group-hover:-translate-y-1">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={catImage(c)} alt={c} className="w-full h-24 object-contain p-2 transition duration-300 group-hover:scale-110" loading="eager" decoding="async" width={560} height={560} />
+                <img src={catImage(c)} alt={c} className="w-full h-20 sm:h-24 aspect-square object-contain bg-white p-2 transition duration-300 group-hover:scale-110" loading="eager" decoding="async" width={560} height={560} />
               </span>
               <span className="block text-xs font-bold text-gray-700 mt-2 group-hover:text-rovi-800">{c}</span>
             </Link>
@@ -148,11 +148,11 @@ export default function Home() {
       <Slider title="Customers Also Viewed" products={alsoViewed} mint />
 
       <section className="bg-rovi-900 text-white rounded-2xl p-6 sm:p-8 my-6 flex flex-wrap items-center gap-4 hover:shadow-2xl transition-shadow">
-        <div className="flex-1 min-w-[240px]">
+        <div className="flex-1 min-w-0">
           <h2 className="text-2xl font-black">Need help with a medicine?</h2>
           <p className="text-mint mt-1">Our pharmaceutical consultant can explain general medicine questions and arrange a callback.</p>
         </div>
-        <button onClick={() => window.dispatchEvent(new Event("rovi-consult"))} className="bg-white text-rovi-900 font-black px-6 py-3 rounded-lg hover:scale-105 active:scale-95 transition">Talk to a Pharmacist</button>
+        <button onClick={() => window.dispatchEvent(new Event("rovi-consult"))} className="w-full sm:w-auto bg-white text-rovi-900 font-black px-6 py-3 rounded-lg hover:scale-105 active:scale-95 transition">Talk to a Pharmacist</button>
       </section>
 
       <section className="my-6">

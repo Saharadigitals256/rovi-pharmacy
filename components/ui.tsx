@@ -22,15 +22,15 @@ export function Header() {
         Proposal launch: use code <b>ROVI10</b> for 10% off · Open daily 7:00 AM–11:00 PM · {PHONE}
       </div>
       <div className="bg-white">
-        <div className="max-w-7xl mx-auto flex items-center gap-3 px-3 py-3">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-3">
           <Link href="/" className="flex items-center gap-2 shrink-0 hover:opacity-90 transition">
             <span className="w-10 h-10 rounded-xl bg-rovi-800 text-white grid place-items-center"><Plus className="w-6 h-6" strokeWidth={2.5} /></span>
             <span className="leading-tight"><span className="block font-black text-rovi-900 text-lg">ROVI</span><span className="block text-[11px] tracking-widest text-rovi-700 font-bold">PHARMACY</span></span>
           </Link>
-          <form className="flex-1 flex" onSubmit={e => { e.preventDefault(); router.push(`/shop?q=${encodeURIComponent(q)}`); }}>
-            <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search medicines, health products and more..."
+          <form className="order-3 w-full flex sm:order-none sm:w-auto sm:flex-1 min-w-0" onSubmit={e => { e.preventDefault(); router.push(`/shop?q=${encodeURIComponent(q)}`); }}>
+            <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search medicines and more..."
               className="flex-1 border-2 border-rovi-800 rounded-l-lg px-3 py-2.5 text-sm outline-none min-w-0" />
-            <button className="bg-rovi-800 hover:bg-rovi-700 transition text-white font-bold px-4 sm:px-6 rounded-r-lg text-sm inline-flex items-center gap-1.5"><Search className="w-4 h-4" />SEARCH</button>
+            <button className="bg-rovi-800 hover:bg-rovi-700 transition text-white font-bold px-3 sm:px-6 rounded-r-lg text-sm inline-flex items-center gap-1.5 shrink-0"><Search className="w-4 h-4" />SEARCH</button>
           </form>
           <nav className="hidden md:flex items-center gap-5 text-sm font-semibold text-gray-700">
             <Link href="/account" className="hover:text-rovi-800 inline-flex items-center gap-1.5"><User className="w-4 h-4" />Account</Link>
@@ -40,7 +40,7 @@ export function Header() {
               {cartCount > 0 && <span className="absolute -top-2 -right-4 bg-red-600 text-white text-[11px] font-bold rounded-full px-1.5 py-0.5">{cartCount}</span>}
             </Link>
           </nav>
-          <Link href="/cart" aria-label="Cart" className="md:hidden relative text-rovi-900"><ShoppingCart className="w-6 h-6" />{cartCount > 0 && <span className="absolute -top-2 -right-3 bg-red-600 text-white text-[11px] font-bold rounded-full px-1.5">{cartCount}</span>}</Link>
+          <Link href="/cart" aria-label="Cart" className="md:hidden relative text-rovi-900 ml-auto"><ShoppingCart className="w-6 h-6" />{cartCount > 0 && <span className="absolute -top-2 -right-3 bg-red-600 text-white text-[11px] font-bold rounded-full px-1.5">{cartCount}</span>}</Link>
         </div>
         <nav className="bg-rovi-900 text-white text-[13px] font-semibold overflow-x-auto whitespace-nowrap">
           <div className="max-w-7xl mx-auto px-3 flex gap-5 py-2">
@@ -61,7 +61,7 @@ export function Footer() {
   const [email, setEmail] = useState(""); const [done, setDone] = useState(false);
   return (
     <footer className="bg-rovi-950 text-gray-200 mt-12">
-      <div className="max-w-7xl mx-auto px-4 py-10 grid gap-8 md:grid-cols-4">
+      <div className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-2 gap-8 md:grid-cols-4">
         <div>
           <div className="font-black text-white text-xl">ROVI PHARMACY</div>
           <p className="text-sm mt-2">Rovi Pharmaceuticals Ltd<br />High Level, Makurdi, Benue State, Nigeria<br />{PHONE}<br />Open daily 7:00 AM–11:00 PM</p>
@@ -101,7 +101,7 @@ export function AddToCartButton({ slug, qty = 1, stock = 1, large }: { slug: str
   const inCart = cart.find(i => i.slug === slug)?.qty || 0;
   return (
     <button disabled={stock === 0} onClick={() => addToCart(slug, qty)}
-      className={`flex-1 inline-flex items-center justify-center gap-1.5 active:scale-95 transition disabled:bg-gray-300 text-white font-bold rounded-lg ${large ? "py-3 text-base" : "py-2 text-sm"} ${inCart > 0 ? "bg-green-700 hover:bg-green-600" : "bg-rovi-800 hover:bg-rovi-600"}`}>
+      className={`flex-1 min-w-0 px-1 inline-flex items-center justify-center gap-1 active:scale-95 transition disabled:bg-gray-300 text-white font-bold rounded-lg leading-tight text-center ${large ? "py-3 text-base" : "py-2 text-xs sm:text-sm"} ${inCart > 0 ? "bg-green-700 hover:bg-green-600" : "bg-rovi-800 hover:bg-rovi-600"}`}>
       {inCart > 0
         ? <><Check className="w-4 h-4" />In Cart ({inCart}) · Add Again</>
         : <><ShoppingCart className="w-4 h-4" />Add to Cart</>}
@@ -124,7 +124,7 @@ export function StickyCheckoutBar() {
               <span className="absolute -top-2 -right-3 bg-red-600 text-white text-[11px] font-bold rounded-full px-1.5 py-0.5">{cartCount}</span></span>
             <span className="text-sm sm:text-base font-bold text-gray-800 truncate">{cartCount} item{cartCount === 1 ? "" : "s"} · {fmt(subtotal)}</span>
           </div>
-          <Link href="/checkout" className="ml-auto bg-rovi-800 hover:bg-rovi-600 active:scale-95 transition text-white font-black px-8 sm:px-12 py-3 rounded-lg inline-flex items-center gap-2">
+          <Link href="/checkout" className="ml-auto shrink-0 bg-rovi-800 hover:bg-rovi-600 active:scale-95 transition text-white font-black px-5 sm:px-12 py-3 rounded-lg inline-flex items-center gap-2">
             Checkout<ChevronRight className="w-5 h-5" />
           </Link>
         </div>
@@ -142,13 +142,13 @@ export function ProductCard({ p }: { p: Product }) {
     <div className="group bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col transition duration-300 hover:shadow-2xl hover:-translate-y-1.5 hover:border-rovi-600">
       <Link href={`/product/${p.slug}`} className="relative block bg-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.image} alt={p.name} className="w-full h-44 object-contain p-3 transition duration-300 group-hover:scale-110" loading="eager" decoding="async" width={560} height={560} />
+        <img src={p.image} alt={p.name} className="w-full h-36 sm:h-44 aspect-square object-contain bg-white p-2 sm:p-3 transition duration-300 group-hover:scale-110" loading="eager" decoding="async" width={560} height={560} />
         {off > 0 && <span className="absolute top-2 left-2 bg-red-600 text-white text-xs font-black px-2 py-0.5 rounded">-{off}%</span>}
         {p.rx && <span className="absolute top-2 right-2 bg-rovi-900 text-white text-[11px] font-black px-2 py-0.5 rounded">Rx</span>}
       </Link>
-      <div className="p-3 flex flex-col flex-1">
+      <div className="p-2.5 sm:p-3 flex flex-col flex-1 min-w-0">
         <div className="text-[11px] font-bold text-rovi-700 uppercase tracking-wide">{p.brand}</div>
-        <Link href={`/product/${p.slug}`} className="text-sm font-semibold text-gray-800 line-clamp-2 hover:text-rovi-800 min-h-[40px]">{p.name}</Link>
+        <Link href={`/product/${p.slug}`} className="text-sm font-semibold text-gray-800 line-clamp-2 break-words hover:text-rovi-800 min-h-[40px]">{p.name}</Link>
         <div className="mt-1"><span className="font-black text-rovi-900">{fmt(p.price)}</span>
           {p.compareAt && <span className="text-xs text-gray-400 line-through ml-2">{fmt(p.compareAt)}</span>}</div>
         <div className={`text-xs mt-0.5 ${stock > 0 ? "text-green-700" : "text-red-600 font-bold"}`}>{stock > 0 ? "In stock" : "Out of stock"}</div>
@@ -168,7 +168,7 @@ export function Slider({ title, products, dark, mint }: { title: string; product
   const slide = (dir: number) => ref.current?.scrollBy({ left: dir * 640, behavior: "smooth" });
   if (!products.length) return null;
   return (
-    <section className={`rounded-2xl p-4 my-6 transition-shadow hover:shadow-xl ${dark ? "bg-rovi-900" : mint ? "bg-mint" : "bg-white border border-gray-200"}`}>
+    <section className={`rounded-2xl p-3 sm:p-4 my-6 max-w-full overflow-hidden transition-shadow hover:shadow-xl ${dark ? "bg-rovi-900" : mint ? "bg-mint" : "bg-white border border-gray-200"}`}>
       <div className="flex items-center justify-between mb-3">
         <h2 className={`text-lg sm:text-xl font-black ${dark ? "text-white" : "text-rovi-950"}`}>{title}</h2>
         <div className="flex gap-2">
@@ -176,8 +176,8 @@ export function Slider({ title, products, dark, mint }: { title: string; product
           <button aria-label={`Slide ${title} right`} onClick={() => slide(1)} className="w-9 h-9 rounded-full bg-white shadow text-rovi-900 grid place-items-center hover:scale-110 transition"><ChevronRight className="w-5 h-5" /></button>
         </div>
       </div>
-      <div ref={ref} className="flex gap-3 overflow-x-auto scroll-smooth pb-2 snap-x">
-        {products.map(p => <div key={p.slug} className="w-52 shrink-0 snap-start"><ProductCard p={p} /></div>)}
+      <div ref={ref} className="flex gap-3 overflow-x-auto scroll-smooth pb-2 snap-x max-w-full">
+        {products.map(p => <div key={p.slug} className="w-[68vw] max-w-52 sm:w-52 shrink-0 snap-start"><ProductCard p={p} /></div>)}
       </div>
     </section>
   );
@@ -185,9 +185,9 @@ export function Slider({ title, products, dark, mint }: { title: string; product
 
 export function MapBlock() {
   return (
-    <div className="grid md:grid-cols-5 gap-4">
-      <div className="md:col-span-3 rounded-2xl overflow-hidden border border-gray-200 hover:shadow-xl transition-shadow min-h-[320px]">
-        <iframe title="Rovi Pharmacy location map" className="w-full h-full min-h-[320px]" loading="lazy"
+    <div className="grid grid-cols-1 md:grid-cols-5 gap-4 max-w-full">
+      <div className="md:col-span-3 rounded-2xl overflow-hidden border border-gray-200 hover:shadow-xl transition-shadow h-72 sm:h-auto sm:min-h-[320px] max-w-full">
+        <iframe title="Rovi Pharmacy location map" className="w-full h-full" loading="lazy"
           src="https://www.google.com/maps?q=Rovi+Pharmacy,+13+Iorkyaa+Ako+Street,+High+Level,+Makurdi,+Benue+State,+Nigeria&output=embed" />
       </div>
       <div className="md:col-span-2 space-y-3">
@@ -250,8 +250,8 @@ export function Consultant() {
   };
   return (
     <>
-      <button onClick={() => setOpen(true)} className={`fixed right-5 z-50 bg-rovi-800 hover:bg-rovi-600 hover:scale-105 active:scale-95 transition text-white font-bold px-4 py-3 rounded-full shadow-2xl inline-flex items-center gap-2 ${cartCount > 0 ? "bottom-24" : "bottom-5"}`}>
-        <MessageCircle className="w-5 h-5" />Talk to a Pharmacist
+      <button onClick={() => setOpen(true)} className={`fixed right-3 sm:right-5 z-50 max-w-[calc(100vw-1.5rem)] bg-rovi-800 hover:bg-rovi-600 hover:scale-105 active:scale-95 transition text-white font-bold px-4 py-3 rounded-full shadow-2xl inline-flex items-center gap-2 ${cartCount > 0 ? "bottom-24" : "bottom-5"}`}>
+        <MessageCircle className="w-5 h-5 shrink-0" /><span className="hidden sm:inline">Talk to a Pharmacist</span><span className="sm:hidden">Pharmacist</span>
       </button>
       {open && (
         <div className="fixed inset-0 z-50 bg-black/50 grid place-items-end sm:place-items-center p-0 sm:p-4" onClick={() => setOpen(false)}>

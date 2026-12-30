@@ -18,11 +18,11 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
   const also = [...products].sort((a, b) => b.popularity - a.popularity).filter(x => x.slug !== p.slug).slice(0, 12);
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-4 py-5">
-      <div className="text-xs text-gray-500 mb-3"><Link href="/" className="hover:text-rovi-800">Home</Link> › <Link href={`/shop?category=${encodeURIComponent(p.category)}`} className="hover:text-rovi-800">{p.category}</Link> › {p.name}</div>
-      <div className="bg-white rounded-2xl border border-gray-200 p-5 grid md:grid-cols-2 gap-6 hover:shadow-xl transition-shadow">
+      <div className="text-xs text-gray-500 mb-3 break-words"><Link href="/" className="hover:text-rovi-800">Home</Link> › <Link href={`/shop?category=${encodeURIComponent(p.category)}`} className="hover:text-rovi-800">{p.category}</Link> › {p.name}</div>
+      <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-full hover:shadow-xl transition-shadow">
         <div className="relative group bg-rovi-50 rounded-2xl grid place-items-center overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.image} alt={p.name} className="max-h-[420px] w-full object-contain p-6 transition duration-300 group-hover:scale-110" />
+          <img src={p.image} alt={p.name} className="max-h-[320px] sm:max-h-[420px] w-full aspect-square object-contain bg-white p-4 sm:p-6 transition duration-300 group-hover:scale-110" />
           {off > 0 && <span className="absolute top-3 left-3 bg-red-600 text-white font-black px-2.5 py-1 rounded">-{off}%</span>}
           {p.rx && <span className="absolute top-3 right-3 bg-rovi-900 text-white font-black px-2.5 py-1 rounded">Rx — Prescription</span>}
         </div>
@@ -42,7 +42,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
               </div>;
             })}
           </div>
-          <div className="flex items-center gap-3 mt-5">
+          <div className="flex flex-wrap items-center gap-3 mt-5">
             <div className="flex items-center border rounded-lg overflow-hidden">
               <button aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))} className="px-3 py-2.5 hover:bg-rovi-50"><Minus className="w-4 h-4" /></button>
               <span className="px-3 font-bold">{qty}</span>
