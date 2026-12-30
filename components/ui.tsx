@@ -103,7 +103,7 @@ export function AddToCartButton({ slug, qty = 1, stock = 1, large }: { slug: str
     <button disabled={stock === 0} onClick={() => addToCart(slug, qty)}
       className={`flex-1 min-w-0 px-1 inline-flex items-center justify-center gap-1 active:scale-95 transition disabled:bg-gray-300 text-white font-bold rounded-lg leading-tight text-center ${large ? "py-3 text-base" : "py-2 text-xs sm:text-sm"} ${inCart > 0 ? "bg-green-700 hover:bg-green-600" : "bg-rovi-800 hover:bg-rovi-600"}`}>
       {inCart > 0
-        ? <><Check className="w-4 h-4" />In Cart ({inCart}) · Add Again</>
+        ? <><Check className="w-4 h-4" />In Cart ({inCart})</>
         : <><ShoppingCart className="w-4 h-4" />Add to Cart</>}
     </button>
   );
