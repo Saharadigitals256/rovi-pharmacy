@@ -4,7 +4,16 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useStore, fmt, totals, makeCode, Order } from "@/lib/store";
 import { BRANCHES } from "@/components/ui";
-import { Store, Truck, Minus, Plus, Trash2, ShoppingCart } from "lucide-react";
+import { Store, Truck, Minus, Plus, Trash2, ShoppingCart, CreditCard, Banknote, Lock, ShieldCheck } from "lucide-react";
+
+function luhnValid(digits: string) {
+  let sum = 0; let dbl = false;
+  for (let i = digits.length - 1; i >= 0; i--) { let d = Number(digits[i]); if (dbl) { d *= 2; if (d > 9) d -= 9; } sum += d; dbl = !dbl; }
+  return digits.length >= 13 && digits.length <= 19 && sum % 10 === 0;
+}
+function formatCard(v: string) { return v.replace(/\D/g, "").slice(0, 19).replace(/(\d{4})(?=\d)/g, "$1 "); }
+function formatExpiry(v: string) { const d = v.replace(/\D/g, "").slice(0, 4); return d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d; }
+function expiryValid(v: string) { const m = v.match(/^(\d{2})\/(\d{2})$/); if (!m) return false; const mm = Number(m[1]); if (mm < 1 || mm > 12) return false; const exp = new Date(2000 + Number(m[2]), mm, 0, 23, 59, 59); return exp >= new Date(); }
 
 function CheckoutInner() {
   const params = useSearchParams();
@@ -13,12 +22,21 @@ function CheckoutInner() {
   const [method, setMethod] = useState<"pickup" | "delivery">("pickup");
   const [form, setForm] = useState({ name: "", phone: "", branch: BRANCHES[0].name, window: "Today, within 2 hours", address: "" });
   const [err, setErr] = useState(""); const [paying, setPaying] = useState(false);
+  const [payMethod, setPayMethod] = useState<"card" | "later">("card");
+  const [card, setCard] = useState({ number: "", expiry: "", cvv: "", name: "" });
   const promo = params.get("promo") || "";
   const t = totals(cart, products, promo, method);
   if (!cart.length) return <div className="max-w-2xl mx-auto p-10 text-center"><h1 className="font-black text-2xl">Nothing to check out</h1><Link href="/shop" className="text-rovi-800 font-bold underline">Go shopping</Link></div>;
   const submit = (e: React.FormEvent) => {
     e.preventDefault(); setErr("");
     if (method === "delivery" && form.address.trim().length < 8) { setErr("Please enter a full delivery address."); return; }
+    if (payMethod === "card") {
+      const digits = card.number.replace(/\D/g, "");
+      if (!luhnValid(digits)) { setErr("That card number doesn\'t look valid. For this simulation, try the test card 4242 4242 4242 4242."); return; }
+      if (!expiryValid(card.expiry)) { setErr("Please enter a valid future expiry date (MM/YY)."); return; }
+      if (!/^\d{3,4}$/.test(card.cvv)) { setErr("Please enter the 3–4 digit CVV from the back of the card."); return; }
+      if (card.name.trim().length < 3) { setErr("Please enter the cardholder name."); return; }
+    }
     setPaying(true);
     setTimeout(() => {
       const order: Order = {
@@ -29,10 +47,13 @@ function CheckoutInner() {
         subtotal: t.subtotal, discount: t.discount, pickupFee: t.pickupFee, deliveryFee: t.deliveryFee, total: t.total,
         promo: promo || undefined,
         status: method === "pickup" ? "Ready for Pickup" : "Processing",
+        paymentMethod: payMethod === "card" ? "Card (simulated)" : (method === "pickup" ? "Pay at pickup (demo)" : "Pay on delivery (demo)"),
+        paymentStatus: payMethod === "card" ? "Payment Confirmed (simulated)" : "To be paid (demo)",
+        cardLast4: payMethod === "card" ? card.number.replace(/\D/g, "").slice(-4) : undefined,
       };
       addOrder(order); clearCart();
       router.push(`/order/${order.code}`);
-    }, 900);
+    }, payMethod === "card" ? 1600 : 900);
   };
   const input = "mt-1 w-full border rounded-lg px-3 py-2.5 text-sm";
   return (
@@ -69,11 +90,37 @@ function CheckoutInner() {
           )}
         </section>
         <section className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 hover:shadow-xl transition-shadow max-w-full">
-          <h2 className="font-black">3 · Payment (demo)</h2>
-          <p className="text-sm text-gray-600 mt-1">This proposal site uses a <b>demo payment step</b> — no real card is charged. A live launch connects Paystack/Flutterwave with server-side verification.</p>
-          {err && <p className="text-red-600 text-sm font-bold mt-3">{err}</p>}
-          <button disabled={paying} className="mt-4 w-full bg-rovi-800 hover:bg-rovi-600 active:scale-95 transition disabled:opacity-60 text-white font-black py-3.5 rounded-lg">
-            {paying ? "Processing demo payment..." : `Pay ${fmt(t.total)} (Demo)`}
+          <h2 className="font-black">3 · Payment</h2>
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 mt-3" role="radiogroup" aria-label="Payment method">
+            <button type="button" role="radio" aria-checked={payMethod === "card"} onClick={() => { setPayMethod("card"); setErr(""); }}
+              className={`rounded-xl border-2 p-4 font-black text-left transition hover:shadow-lg hover:-translate-y-0.5 ${payMethod === "card" ? "border-rovi-700 bg-rovi-50 text-rovi-900" : "border-gray-200 text-gray-600"}`}>
+              <span className="inline-flex items-center gap-2"><CreditCard className="w-5 h-5" />Card payment</span>
+              <span className="block text-xs font-semibold mt-1">Simulation — no real charge</span>
+            </button>
+            <button type="button" role="radio" aria-checked={payMethod === "later"} onClick={() => { setPayMethod("later"); setErr(""); }}
+              className={`rounded-xl border-2 p-4 font-black text-left transition hover:shadow-lg hover:-translate-y-0.5 ${payMethod === "later" ? "border-rovi-700 bg-rovi-50 text-rovi-900" : "border-gray-200 text-gray-600"}`}>
+              <span className="inline-flex items-center gap-2"><Banknote className="w-5 h-5" />{method === "pickup" ? "Pay at pickup" : "Pay on delivery"}</span>
+              <span className="block text-xs font-semibold mt-1">Demo — pay when you collect/receive</span>
+            </button>
+          </div>
+          {payMethod === "card" ? (
+            <div className="mt-4 rounded-xl border border-rovi-100 bg-rovi-50/60 p-4">
+              <p className="text-sm text-gray-700 flex gap-2"><ShieldCheck className="w-5 h-5 text-rovi-800 shrink-0" /><span><b>Card payment (simulation — no real charge; payment integration coming soon).</b> Card details are checked only in your browser and are never sent or stored. Test card: <b className="font-mono">4242 4242 4242 4242</b>, any future expiry and any 3-digit CVV.</span></p>
+              <div className="grid sm:grid-cols-2 gap-3 mt-3">
+                <label className="text-sm font-semibold sm:col-span-2">Card number
+                  <span className="relative block"><input required inputMode="numeric" autoComplete="cc-number" value={card.number} onChange={e => setCard({ ...card, number: formatCard(e.target.value) })} placeholder="4242 4242 4242 4242" className={`${input} pr-10 font-mono tracking-wider`} /><CreditCard className="w-5 h-5 text-gray-400 absolute right-3 top-1/2 -translate-y-1/3 mt-0.5" /></span>
+                </label>
+                <label className="text-sm font-semibold">Expiry (MM/YY)<input required inputMode="numeric" autoComplete="cc-exp" value={card.expiry} onChange={e => setCard({ ...card, expiry: formatExpiry(e.target.value) })} placeholder="12/28" className={`${input} font-mono`} /></label>
+                <label className="text-sm font-semibold">CVV<input required inputMode="numeric" autoComplete="cc-csc" type="password" value={card.cvv} onChange={e => setCard({ ...card, cvv: e.target.value.replace(/\D/g, "").slice(0, 4) })} placeholder="123" className={`${input} font-mono`} /></label>
+                <label className="text-sm font-semibold sm:col-span-2">Cardholder name<input required autoComplete="cc-name" value={card.name} onChange={e => setCard({ ...card, name: e.target.value })} placeholder="Name on card" className={input} /></label>
+              </div>
+            </div>
+          ) : (
+            <p className="text-sm text-gray-600 mt-3">No payment now — this is a demo option. A live launch connects Paystack/Flutterwave with server-side verification.</p>
+          )}
+          {err && <p role="alert" className="text-red-600 text-sm font-bold mt-3">{err}</p>}
+          <button disabled={paying} className="mt-4 w-full bg-rovi-800 hover:bg-rovi-600 active:scale-95 transition disabled:opacity-60 text-white font-black py-3.5 rounded-lg inline-flex items-center justify-center gap-2">
+            <Lock className="w-4 h-4" />{paying ? (payMethod === "card" ? "Processing simulated card payment..." : "Placing demo order...") : payMethod === "card" ? `Pay ${fmt(t.total)} by Card (Simulation)` : `Place Order · ${fmt(t.total)} (Demo)`}
           </button>
         </section>
       </div>

@@ -13,6 +13,7 @@ export type Order = {
   method: "pickup" | "delivery"; branch: string; window?: string; address?: string;
   items: OrderItem[]; subtotal: number; discount: number; pickupFee: number; deliveryFee: number; total: number;
   promo?: string; prescriptionNote?: string; status: string; collectedAt?: string;
+  paymentMethod?: string; paymentStatus?: string; cardLast4?: string;
 };
 export type Consultation = { id: string; createdAt: string; name: string; phone: string; topic: string; message: string; status: string };
 export type ProductOverride = { price?: number; stockHighLevel?: number; stockPlaza?: number };

@@ -20,7 +20,7 @@ export default function OrderPage({ params }: { params: Promise<{ code: string }
     <div className="max-w-2xl mx-auto px-3 py-6">
       <div className="bg-white rounded-2xl border border-gray-200 p-6 text-center hover:shadow-xl transition-shadow">
         <BadgeCheck className="w-14 h-14 text-rovi-700 mx-auto" />
-        <h1 className="font-black text-2xl text-rovi-950 mt-2">Order placed (demo payment)</h1>
+        <h1 className="font-black text-2xl text-rovi-950 mt-2">Order placed{order.paymentMethod ? ` · ${order.paymentMethod}` : " (demo payment)"}</h1>
         <p className="text-sm text-gray-600">Status: <b className="text-green-700">{order.status}</b></p>
         {order.method === "pickup" && (
           <div className="mt-5 inline-block border-2 border-dashed border-rovi-700 rounded-2xl p-5 bg-rovi-50">
@@ -36,7 +36,8 @@ export default function OrderPage({ params }: { params: Promise<{ code: string }
           {order.discount > 0 && <div className="flex justify-between text-green-700"><dt>Promo discount</dt><dd className="font-bold">−{fmt(order.discount)}</dd></div>}
           <div className="flex justify-between"><dt>Pickup fee (every order)</dt><dd className="font-bold">{fmt(order.pickupFee)}</dd></div>
           {order.deliveryFee > 0 && <div className="flex justify-between"><dt>Delivery fee</dt><dd className="font-bold">{fmt(order.deliveryFee)}</dd></div>}
-          <div className="flex justify-between border-t pt-2 text-base"><dt className="font-black">Total paid (demo)</dt><dd className="font-black text-rovi-900">{fmt(order.total)}</dd></div>
+          {order.paymentMethod && <div className="flex justify-between"><dt>Payment</dt><dd className="font-bold text-right">{order.paymentMethod}{order.cardLast4 ? ` ···· ${order.cardLast4}` : ""}{order.paymentStatus ? ` — ${order.paymentStatus}` : ""}</dd></div>}
+          <div className="flex justify-between border-t pt-2 text-base"><dt className="font-black">{order.paymentStatus?.startsWith("Payment Confirmed") ? "Total paid (simulated)" : "Total (demo)"}</dt><dd className="font-black text-rovi-900">{fmt(order.total)}</dd></div>
           <div className="flex justify-between"><dt>{order.method === "pickup" ? "Pickup branch" : "Delivery to"}</dt><dd className="font-bold text-right">{order.method === "pickup" ? order.branch : order.address}</dd></div>
         </dl>
         <div className="flex gap-3 justify-center mt-6">
