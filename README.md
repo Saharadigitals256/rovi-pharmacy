@@ -50,3 +50,12 @@ STAFF_PASSCODE=your-passcode npm run dev
 ## Deploy
 
 Import this repo into Vercel (Next.js preset), set `STAFF_PASSCODE`, and deploy.
+
+
+## Corrections (30 Dec 2026)
+
+- Product pack photos are static files in `public/products/` (the old `/api/img` serverless route returned chunked responses without Content-Length, which truncated in browsers).
+- Product pages fetch live drug label information from the openFDA API (`/api/drug/[slug]`, graceful fallback to local data).
+- Icons: Lucide (single minimal icon family) throughout.
+- Add to Cart button shows "In Cart (qty) · Add Again"; a sticky Checkout bar stays at the bottom of the screen once the cart has items.
+- No doctor's prescription is required at checkout on this proposal site (per client instruction); Rx badges remain as product information only. Demo prices/stock/payment remain labelled; real launch needs Rovi's payment keys, NAFDAC-registered stock/prices, email/SMS and staff accounts.

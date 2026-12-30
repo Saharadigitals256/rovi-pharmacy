@@ -2,8 +2,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useStore, fmt, Order } from "@/lib/store";
+import { Check } from "lucide-react";
 
-const STEPS = ["Order Placed", "Payment Confirmed", "Awaiting Pharmacy Review", "Processing", "Ready for Pickup", "Collected"];
+const STEPS = ["Order Placed", "Payment Confirmed", "Processing", "Ready for Pickup", "Collected"];
 export default function Track() {
   const { orders } = useStore();
   const [code, setCode] = useState(""); const [phone, setPhone] = useState("");
@@ -27,10 +28,10 @@ export default function Track() {
           <div className="flex justify-between flex-wrap gap-2"><span className="font-mono font-black">{found.code}</span>
             <span className="font-black text-rovi-800">{found.status}</span></div>
           <ol className="mt-4 space-y-2">
-            {STEPS.filter(s => s !== "Awaiting Pharmacy Review" || found.items.some(i => i.rx)).map(s => {
+            {STEPS.map(s => {
               const done = STEPS.indexOf(s) <= STEPS.indexOf(found.status === "Delivered" || found.status === "Out for Delivery" ? "Ready for Pickup" : found.status);
               return <li key={s} className={`flex items-center gap-2 text-sm ${done ? "font-bold text-rovi-900" : "text-gray-400"}`}>
-                <span className={`w-5 h-5 rounded-full grid place-items-center text-[11px] ${done ? "bg-rovi-700 text-white" : "bg-gray-200"}`}>{done ? "✓" : ""}</span>{s}</li>;
+                <span className={`w-5 h-5 rounded-full grid place-items-center text-[11px] ${done ? "bg-rovi-700 text-white" : "bg-gray-200"}`}>{done ? <Check className="w-3 h-3" /> : ""}</span>{s}</li>;
             })}
           </ol>
           <dl className="text-sm space-y-1.5 mt-4 border-t pt-3">

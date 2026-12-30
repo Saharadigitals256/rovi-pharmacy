@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { CATEGORIES } from "@/lib/products";
 import { useStore, fmt } from "@/lib/store";
 import { ProductCard } from "@/components/ui";
+import { SearchX } from "lucide-react";
 
 function ShopInner() {
   const params = useSearchParams();
@@ -55,7 +56,7 @@ function ShopInner() {
         </div>
         <h1 className="font-black text-xl text-rovi-950 mt-4">{cat || "All Products"} <span className="text-sm text-gray-500 font-semibold">({list.length} items · demo prices)</span></h1>
         {list.length === 0
-          ? <div className="bg-white rounded-2xl border p-10 text-center mt-4"><div className="text-4xl">🔍</div><p className="font-bold mt-2">No products match your search.</p><p className="text-sm text-gray-600">Try another name, or ask our pharmacist — we may stock it in store.</p></div>
+          ? <div className="bg-white rounded-2xl border p-10 text-center mt-4"><SearchX className="w-12 h-12 text-rovi-800 mx-auto" strokeWidth={1.5} /><p className="font-bold mt-2">No products match your search.</p><p className="text-sm text-gray-600">Try another name, or ask our pharmacist — we may stock it in store.</p></div>
           : <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 mt-4">{list.map(p => <ProductCard key={p.slug} p={p} />)}</div>}
       </div>
     </div>

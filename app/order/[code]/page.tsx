@@ -3,6 +3,7 @@ import React, { use, useEffect, useState } from "react";
 import Link from "next/link";
 import QRCode from "qrcode";
 import { useStore, fmt } from "@/lib/store";
+import { BadgeCheck, Ticket } from "lucide-react";
 
 export default function OrderPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = use(params);
@@ -18,13 +19,12 @@ export default function OrderPage({ params }: { params: Promise<{ code: string }
   return (
     <div className="max-w-2xl mx-auto px-3 py-6">
       <div className="bg-white rounded-2xl border border-gray-200 p-6 text-center hover:shadow-xl transition-shadow">
-        <div className="text-5xl">✅</div>
+        <BadgeCheck className="w-14 h-14 text-rovi-700 mx-auto" />
         <h1 className="font-black text-2xl text-rovi-950 mt-2">Order placed (demo payment)</h1>
-        <p className="text-sm text-gray-600">Status: <b className={order.status === "Awaiting Pharmacy Review" ? "text-amber-700" : "text-green-700"}>{order.status}</b></p>
-        {order.status === "Awaiting Pharmacy Review" && <p className="text-sm bg-amber-50 border border-amber-300 rounded-xl p-3 mt-3">A pharmacist must verify your prescription before collection. Please wait for approval — staff cannot release this order until then.</p>}
+        <p className="text-sm text-gray-600">Status: <b className="text-green-700">{order.status}</b></p>
         {order.method === "pickup" && (
           <div className="mt-5 inline-block border-2 border-dashed border-rovi-700 rounded-2xl p-5 bg-rovi-50">
-            <div className="font-black text-rovi-950">🎟️ Pickup Ticket</div>
+            <div className="font-black text-rovi-950 flex items-center justify-center gap-2"><Ticket className="w-5 h-5" />Pickup Ticket</div>
             {qr && /* eslint-disable-next-line @next/next/no-img-element */ <img src={qr} alt={`QR code for order ${order.code}`} className="mx-auto my-3 w-52 h-52" />}
             <div className="font-mono font-black text-xl tracking-wider">{order.code}</div>
             <p className="text-xs text-gray-600 mt-1">Show this QR / code at {order.branch}<br />{order.window} · Keep it private — it collects your order once.</p>

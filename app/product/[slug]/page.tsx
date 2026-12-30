@@ -1,13 +1,16 @@
 "use client";
-import React, { use, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { useStore, fmt } from "@/lib/store";
-import { Slider, BRANCHES } from "@/components/ui";
+import { Slider, BRANCHES, AddToCartButton } from "@/components/ui";
+import { Heart, MessageCircle, Minus, Plus } from "lucide-react";
 
 export default function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
-  const { products, addToCart, wishlist, toggleWishlist } = useStore();
-  const [qty, setQty] = useState(1); const [added, setAdded] = useState(false);
+  const { products, wishlist, toggleWishlist } = useStore();
+  const [qty, setQty] = useState(1);
+  const [fda, setFda] = useState<{ found: boolean; brand?: string; generic?: string; manufacturer?: string; purpose?: string; warnings?: string } | null>(null);
+  useEffect(() => { let live = true; fetch(`/api/drug/${slug}`).then(r => r.json()).then(d => { if (live) setFda(d); }).catch(() => {}); return () => { live = false; }; }, [slug]);
   const p = products.find(x => x.slug === slug);
   if (!p) return <div className="max-w-3xl mx-auto p-10 text-center"><p className="font-black text-xl">Product not found.</p><Link href="/shop" className="text-rovi-800 font-bold underline">Back to shop</Link></div>;
   const off = p.compareAt ? Math.round((1 - p.price / p.compareAt) * 100) : 0;
@@ -39,19 +42,27 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
               </div>;
             })}
           </div>
-          {p.rx && <div className="bg-amber-50 border border-amber-300 rounded-xl p-3 text-sm mt-4">⚠️ <b>Prescription-only.</b> You must provide prescription details at checkout; a pharmacist verifies them before collection or delivery. Orders are held as “Awaiting Pharmacy Review” until approved.</div>}
           <div className="flex items-center gap-3 mt-5">
             <div className="flex items-center border rounded-lg overflow-hidden">
-              <button onClick={() => setQty(Math.max(1, qty - 1))} className="px-3 py-2.5 font-black hover:bg-rovi-50">−</button>
+              <button aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))} className="px-3 py-2.5 hover:bg-rovi-50"><Minus className="w-4 h-4" /></button>
               <span className="px-3 font-bold">{qty}</span>
-              <button onClick={() => setQty(qty + 1)} className="px-3 py-2.5 font-black hover:bg-rovi-50">+</button>
+              <button aria-label="Increase quantity" onClick={() => setQty(qty + 1)} className="px-3 py-2.5 hover:bg-rovi-50"><Plus className="w-4 h-4" /></button>
             </div>
-            <button onClick={() => { addToCart(p.slug, qty); setAdded(true); setTimeout(() => setAdded(false), 1500); }}
-              className="flex-1 bg-rovi-800 hover:bg-rovi-600 active:scale-95 transition text-white font-black py-3 rounded-lg">{added ? "✓ Added to cart" : "Add to Cart"}</button>
-            <button onClick={() => toggleWishlist(p.slug)} className={`px-4 py-3 rounded-lg border transition hover:scale-110 ${wishlist.includes(p.slug) ? "text-red-600 border-red-300 bg-red-50" : "text-gray-500"}`}>♥</button>
+            <AddToCartButton slug={p.slug} qty={qty} stock={p.stockHighLevel + p.stockPlaza} large />
+            <button aria-label="wishlist" onClick={() => toggleWishlist(p.slug)} className={`px-4 py-3 rounded-lg border transition hover:scale-110 ${wishlist.includes(p.slug) ? "text-red-600 border-red-300 bg-red-50" : "text-gray-500"}`}><Heart className="w-5 h-5" fill={wishlist.includes(p.slug) ? "currentColor" : "none"} /></button>
           </div>
-          <button onClick={() => window.dispatchEvent(new Event("rovi-consult"))} className="mt-3 w-full border-2 border-rovi-800 text-rovi-900 font-bold py-2.5 rounded-lg hover:bg-rovi-50 transition">💬 Not sure? Talk to a Pharmacist about this product</button>
+          <button onClick={() => window.dispatchEvent(new Event("rovi-consult"))} className="mt-3 w-full border-2 border-rovi-800 text-rovi-900 font-bold py-2.5 rounded-lg hover:bg-rovi-50 transition"><span className="inline-flex items-center gap-2"><MessageCircle className="w-4 h-4" />Not sure? Talk to a Pharmacist about this product</span></button>
           <p className="text-sm text-gray-700 mt-5 leading-relaxed">{p.description}</p>
+          {fda?.found && (
+            <div className="bg-rovi-50 border border-rovi-100 rounded-xl p-4 mt-4 text-sm">
+              <div className="font-black text-rovi-950">Drug label information <span className="font-semibold text-gray-500">(live from the openFDA API)</span></div>
+              {fda.generic && <p className="mt-1"><b>Generic:</b> {fda.generic}</p>}
+              {fda.manufacturer && <p className="mt-1"><b>Manufacturer:</b> {fda.manufacturer}</p>}
+              {fda.purpose && <p className="mt-1"><b>Uses:</b> {fda.purpose}</p>}
+              {fda.warnings && <p className="mt-1 text-gray-700"><b>Warnings:</b> {fda.warnings}</p>}
+              <p className="text-xs text-gray-500 mt-2">Source: U.S. FDA openFDA drug label API. Always read the pack label and follow your pharmacist&apos;s or doctor&apos;s advice.</p>
+            </div>
+          )}
         </div>
       </div>
       {related.length > 0 && <Slider title={`More in ${p.category}`} products={related} mint />}

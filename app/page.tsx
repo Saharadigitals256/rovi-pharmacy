@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CATEGORIES } from "@/lib/products";
 import { useStore, fmt } from "@/lib/store";
 import { ProductCard, Slider, MapBlock } from "@/components/ui";
+import { BadgeCheck, ChevronLeft, ChevronRight, Lock, MapPin, MessageCircle, Stethoscope, Store, Zap } from "lucide-react";
 
 const SLIDES = [
   { title: "Your Health. Your Pharmacy. Just a Click Away.", sub: "Genuine medicines & health products in Makurdi — order online, pick up in store or get home delivery.", cta: "Shop now", href: "/shop", bg: "from-rovi-900 to-rovi-600" },
@@ -32,8 +33,8 @@ function Hero() {
           ? <button onClick={() => window.dispatchEvent(new Event("rovi-consult"))} className="mt-5 bg-white text-rovi-900 font-black px-6 py-3 rounded-lg hover:scale-105 active:scale-95 transition">{s.cta}</button>
           : <Link href={s.href} className="inline-block mt-5 bg-white text-rovi-900 font-black px-6 py-3 rounded-lg hover:scale-105 active:scale-95 transition">{s.cta}</Link>}
       </div>
-      <button aria-label="Previous slide" onClick={() => setI(v => (v + SLIDES.length - 1) % SLIDES.length)} className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-rovi-900 font-black hover:scale-110 transition">‹</button>
-      <button aria-label="Next slide" onClick={() => setI(v => (v + 1) % SLIDES.length)} className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-rovi-900 font-black hover:scale-110 transition">›</button>
+      <button aria-label="Previous slide" onClick={() => setI(v => (v + SLIDES.length - 1) % SLIDES.length)} className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-rovi-900 grid place-items-center hover:scale-110 transition"><ChevronLeft className="w-5 h-5" /></button>
+      <button aria-label="Next slide" onClick={() => setI(v => (v + 1) % SLIDES.length)} className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-rovi-900 grid place-items-center hover:scale-110 transition"><ChevronRight className="w-5 h-5" /></button>
       <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
         {SLIDES.map((_, d) => <button key={d} aria-label={`Slide ${d + 1}`} onClick={() => setI(d)} className={`h-2.5 rounded-full transition-all ${d === i ? "w-7 bg-white" : "w-2.5 bg-white/50"}`} />)}
       </div>
@@ -58,12 +59,12 @@ function FlashSales() {
   return (
     <section className="rounded-2xl overflow-hidden my-6 bg-white border border-gray-200 hover:shadow-xl transition-shadow">
       <div className="bg-red-600 text-white flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
-        <h2 className="font-black text-lg">⚡ Flash Sales</h2>
+        <h2 className="font-black text-lg flex items-center gap-1.5"><Zap className="w-5 h-5" />Flash Sales</h2>
         <span className="text-sm font-bold">Ends in {left}</span>
-        <Link href="/shop?sort=deals" className="ml-auto text-sm font-bold underline hover:text-yellow-200">See all deals ›</Link>
+        <Link href="/shop?sort=deals" className="ml-auto text-sm font-bold underline hover:text-yellow-200">See all deals</Link>
         <div className="flex gap-2">
-          <button aria-label="Slide Flash Sales left" onClick={() => ref.current?.scrollBy({ left: -640, behavior: "smooth" })} className="w-8 h-8 rounded-full bg-white text-red-700 font-black hover:scale-110 transition">‹</button>
-          <button aria-label="Slide Flash Sales right" onClick={() => ref.current?.scrollBy({ left: 640, behavior: "smooth" })} className="w-8 h-8 rounded-full bg-white text-red-700 font-black hover:scale-110 transition">›</button>
+          <button aria-label="Slide Flash Sales left" onClick={() => ref.current?.scrollBy({ left: -640, behavior: "smooth" })} className="w-8 h-8 rounded-full bg-white text-red-700 grid place-items-center hover:scale-110 transition"><ChevronLeft className="w-4 h-4" /></button>
+          <button aria-label="Slide Flash Sales right" onClick={() => ref.current?.scrollBy({ left: 640, behavior: "smooth" })} className="w-8 h-8 rounded-full bg-white text-red-700 grid place-items-center hover:scale-110 transition"><ChevronRight className="w-4 h-4" /></button>
         </div>
       </div>
       <div ref={ref} className="flex gap-3 overflow-x-auto scroll-smooth p-4 snap-x">
@@ -99,27 +100,27 @@ export default function Home() {
           <h2 className="font-black text-rovi-950 px-2 pb-2">Categories</h2>
           {CATEGORIES.map(c => (
             <Link key={c} href={`/shop?category=${encodeURIComponent(c)}`} className="flex justify-between px-2 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-rovi-50 hover:text-rovi-800 hover:translate-x-1 transition">
-              <span>{c}</span><span className="text-gray-400">›</span>
+              <span>{c}</span><ChevronRight className="w-4 h-4 text-gray-400" />
             </Link>
           ))}
         </aside>
         <Hero />
         <div className="hidden xl:flex flex-col gap-4 w-64 shrink-0">
           <button onClick={() => window.dispatchEvent(new Event("rovi-consult"))} className="flex-1 text-left bg-mint rounded-2xl p-5 transition hover:shadow-xl hover:-translate-y-1">
-            <div className="text-3xl">🩺</div><div className="font-black text-rovi-950 mt-1">Talk to a Pharmacist</div>
+            <Stethoscope className="w-8 h-8 text-rovi-800" /><div className="font-black text-rovi-950 mt-1">Talk to a Pharmacist</div>
             <p className="text-sm text-gray-700">Need help choosing? Chat now or request a callback.</p>
           </button>
           <Link href="/locations" className="flex-1 bg-white border border-gray-200 rounded-2xl p-5 transition hover:shadow-xl hover:-translate-y-1">
-            <div className="text-3xl">📍</div><div className="font-black text-rovi-950 mt-1">2 Makurdi Branches</div>
+            <MapPin className="w-8 h-8 text-rovi-800" /><div className="font-black text-rovi-950 mt-1">2 Makurdi Branches</div>
             <p className="text-sm text-gray-700">13 & 29 Iorkyaa Ako Street, High Level. Open 7 AM–11 PM daily.</p>
           </Link>
         </div>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
-        {[["✓", "Genuine Products", "Sourced from registered suppliers"], ["🔒", "Secure Payments", "Demo checkout on this proposal"], ["🏪", "Store Pickup", "QR ticket, fast collection"], ["💬", "Professional Support", "Pharmacist guidance daily"]].map(([icon, t, s]) => (
+        {[{ Icon: BadgeCheck, t: "Genuine Products", s: "Sourced from registered suppliers" }, { Icon: Lock, t: "Secure Payments", s: "Demo checkout on this proposal" }, { Icon: Store, t: "Store Pickup", s: "QR ticket, fast collection" }, { Icon: MessageCircle, t: "Professional Support", s: "Pharmacist guidance daily" }].map(({ Icon, t, s }) => (
           <div key={t} className="bg-white rounded-2xl border border-gray-200 p-4 transition hover:shadow-xl hover:-translate-y-1">
-            <div className="text-2xl">{icon}</div><div className="font-black text-rovi-950 text-sm mt-1">{t}</div><p className="text-xs text-gray-600">{s}</p>
+            <Icon className="w-7 h-7 text-rovi-800" strokeWidth={1.75} /><div className="font-black text-rovi-950 text-sm mt-1">{t}</div><p className="text-xs text-gray-600">{s}</p>
           </div>
         ))}
       </div>
@@ -149,7 +150,7 @@ export default function Home() {
       <section className="bg-rovi-900 text-white rounded-2xl p-6 sm:p-8 my-6 flex flex-wrap items-center gap-4 hover:shadow-2xl transition-shadow">
         <div className="flex-1 min-w-[240px]">
           <h2 className="text-2xl font-black">Need help with a medicine?</h2>
-          <p className="text-mint mt-1">Our pharmaceutical consultant can explain general medicine questions and arrange a callback. Prescription items are verified by a pharmacist before collection.</p>
+          <p className="text-mint mt-1">Our pharmaceutical consultant can explain general medicine questions and arrange a callback.</p>
         </div>
         <button onClick={() => window.dispatchEvent(new Event("rovi-consult"))} className="bg-white text-rovi-900 font-black px-6 py-3 rounded-lg hover:scale-105 active:scale-95 transition">Talk to a Pharmacist</button>
       </section>

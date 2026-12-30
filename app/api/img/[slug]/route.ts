@@ -8,6 +8,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   return new Response(bytes, {
     headers: {
       "Content-Type": "image/jpeg",
+      "Content-Length": String(bytes.length),
       "Cache-Control": "public, max-age=31536000, immutable",
     },
   });

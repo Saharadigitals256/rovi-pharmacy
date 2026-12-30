@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useStore, fmt } from "@/lib/store";
+import { Check, Heart } from "lucide-react";
 
 export default function Account() {
   const { orders, wishlist } = useStore();
@@ -18,8 +19,8 @@ export default function Account() {
         <label className="text-sm font-semibold">Phone<input value={phone} onChange={e => setPhone(e.target.value)} placeholder="+234 ..." className="mt-1 w-full border rounded-lg px-3 py-2.5" /></label>
         <div className="sm:col-span-2 flex items-center gap-3">
           <button className="bg-rovi-800 hover:bg-rovi-600 transition text-white font-bold px-5 py-2.5 rounded-lg">Save profile</button>
-          {saved && <span className="text-green-700 font-bold text-sm">✓ Saved</span>}
-          <Link href="/wishlist" className="ml-auto font-bold text-rovi-800 hover:underline">♡ Wishlist ({wishlist.length})</Link>
+          {saved && <span className="text-green-700 font-bold text-sm inline-flex items-center gap-1"><Check className="w-4 h-4" />Saved</span>}
+          <Link href="/wishlist" className="ml-auto font-bold text-rovi-800 hover:underline inline-flex items-center gap-1.5"><Heart className="w-4 h-4" />Wishlist ({wishlist.length})</Link>
         </div>
       </form>
       <section className="bg-white rounded-2xl border border-gray-200 p-5 hover:shadow-xl transition-shadow">

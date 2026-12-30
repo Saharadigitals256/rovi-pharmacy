@@ -1,7 +1,8 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { BadgeCheck, Check, ChevronLeft, ChevronRight, Heart, Lock, MapPin, MessageCircle, Navigation, Plus, Search, ShoppingCart, Store, Truck, User, X, Zap } from "lucide-react";
 import { Product, CATEGORIES } from "@/lib/products";
 import { useStore, fmt, Consultation } from "@/lib/store";
 
@@ -18,35 +19,35 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 shadow">
       <div className="bg-rovi-950 text-white text-center text-xs sm:text-sm py-1.5 px-2">
-        🎉 Proposal launch: use code <b>ROVI10</b> for 10% off · Open daily 7:00 AM–11:00 PM · {PHONE}
+        Proposal launch: use code <b>ROVI10</b> for 10% off · Open daily 7:00 AM–11:00 PM · {PHONE}
       </div>
       <div className="bg-white">
         <div className="max-w-7xl mx-auto flex items-center gap-3 px-3 py-3">
           <Link href="/" className="flex items-center gap-2 shrink-0 hover:opacity-90 transition">
-            <span className="w-10 h-10 rounded-xl bg-rovi-800 text-white grid place-items-center text-2xl font-black">+</span>
+            <span className="w-10 h-10 rounded-xl bg-rovi-800 text-white grid place-items-center"><Plus className="w-6 h-6" strokeWidth={2.5} /></span>
             <span className="leading-tight"><span className="block font-black text-rovi-900 text-lg">ROVI</span><span className="block text-[11px] tracking-widest text-rovi-700 font-bold">PHARMACY</span></span>
           </Link>
           <form className="flex-1 flex" onSubmit={e => { e.preventDefault(); router.push(`/shop?q=${encodeURIComponent(q)}`); }}>
             <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search medicines, health products and more..."
               className="flex-1 border-2 border-rovi-800 rounded-l-lg px-3 py-2.5 text-sm outline-none min-w-0" />
-            <button className="bg-rovi-800 hover:bg-rovi-700 transition text-white font-bold px-4 sm:px-6 rounded-r-lg text-sm">SEARCH</button>
+            <button className="bg-rovi-800 hover:bg-rovi-700 transition text-white font-bold px-4 sm:px-6 rounded-r-lg text-sm inline-flex items-center gap-1.5"><Search className="w-4 h-4" />SEARCH</button>
           </form>
           <nav className="hidden md:flex items-center gap-5 text-sm font-semibold text-gray-700">
-            <Link href="/account" className="hover:text-rovi-800">👤 Account</Link>
-            <button onClick={() => window.dispatchEvent(new Event("rovi-consult"))} className="hover:text-rovi-800">💬 Help</button>
-            <Link href="/wishlist" className="hover:text-rovi-800">♡ Wishlist</Link>
-            <Link href="/cart" className="relative hover:text-rovi-800">🛒 Cart
+            <Link href="/account" className="hover:text-rovi-800 inline-flex items-center gap-1.5"><User className="w-4 h-4" />Account</Link>
+            <button onClick={() => window.dispatchEvent(new Event("rovi-consult"))} className="hover:text-rovi-800 inline-flex items-center gap-1.5"><MessageCircle className="w-4 h-4" />Help</button>
+            <Link href="/wishlist" className="hover:text-rovi-800 inline-flex items-center gap-1.5"><Heart className="w-4 h-4" />Wishlist</Link>
+            <Link href="/cart" className="relative hover:text-rovi-800 inline-flex items-center gap-1.5"><ShoppingCart className="w-4 h-4" />Cart
               {cartCount > 0 && <span className="absolute -top-2 -right-4 bg-red-600 text-white text-[11px] font-bold rounded-full px-1.5 py-0.5">{cartCount}</span>}
             </Link>
           </nav>
-          <Link href="/cart" className="md:hidden relative text-xl">🛒{cartCount > 0 && <span className="absolute -top-2 -right-3 bg-red-600 text-white text-[11px] font-bold rounded-full px-1.5">{cartCount}</span>}</Link>
+          <Link href="/cart" aria-label="Cart" className="md:hidden relative text-rovi-900"><ShoppingCart className="w-6 h-6" />{cartCount > 0 && <span className="absolute -top-2 -right-3 bg-red-600 text-white text-[11px] font-bold rounded-full px-1.5">{cartCount}</span>}</Link>
         </div>
         <nav className="bg-rovi-900 text-white text-[13px] font-semibold overflow-x-auto whitespace-nowrap">
           <div className="max-w-7xl mx-auto px-3 flex gap-5 py-2">
             <Link href="/" className="hover:text-mint">Home</Link>
             <Link href="/shop" className="hover:text-mint">Medicines</Link>
             {CATEGORIES.slice(2, 6).map(c => <Link key={c} href={`/shop?category=${encodeURIComponent(c)}`} className="hover:text-mint">{c}</Link>)}
-            <Link href="/shop?sort=deals" className="text-yellow-300 hover:text-yellow-100">⚡ Offers</Link>
+            <Link href="/shop?sort=deals" className="text-yellow-300 hover:text-yellow-100 inline-flex items-center gap-1"><Zap className="w-3.5 h-3.5" />Offers</Link>
             <Link href="/track" className="hover:text-mint">Track Order</Link>
             <Link href="/locations" className="hover:text-mint">Store Locations</Link>
           </div>
@@ -95,11 +96,48 @@ export function Footer() {
   );
 }
 
+export function AddToCartButton({ slug, qty = 1, stock = 1, large }: { slug: string; qty?: number; stock?: number; large?: boolean }) {
+  const { cart, addToCart } = useStore();
+  const inCart = cart.find(i => i.slug === slug)?.qty || 0;
+  return (
+    <button disabled={stock === 0} onClick={() => addToCart(slug, qty)}
+      className={`flex-1 inline-flex items-center justify-center gap-1.5 active:scale-95 transition disabled:bg-gray-300 text-white font-bold rounded-lg ${large ? "py-3 text-base" : "py-2 text-sm"} ${inCart > 0 ? "bg-green-700 hover:bg-green-600" : "bg-rovi-800 hover:bg-rovi-600"}`}>
+      {inCart > 0
+        ? <><Check className="w-4 h-4" />In Cart ({inCart}) · Add Again</>
+        : <><ShoppingCart className="w-4 h-4" />Add to Cart</>}
+    </button>
+  );
+}
+
+export function StickyCheckoutBar() {
+  const { cart, cartCount, products } = useStore();
+  const pathname = usePathname();
+  if (!cartCount || pathname === "/checkout") return null;
+  const subtotal = cart.reduce((a, i) => a + (products.find(p => p.slug === i.slug)?.price || 0) * i.qty, 0);
+  return (
+    <>
+      <div className="h-20" aria-hidden="true" />
+      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-gray-200 shadow-[0_-6px_24px_rgba(0,0,0,0.12)]">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex items-center gap-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="relative text-rovi-900"><ShoppingCart className="w-6 h-6" />
+              <span className="absolute -top-2 -right-3 bg-red-600 text-white text-[11px] font-bold rounded-full px-1.5 py-0.5">{cartCount}</span></span>
+            <span className="text-sm sm:text-base font-bold text-gray-800 truncate">{cartCount} item{cartCount === 1 ? "" : "s"} · {fmt(subtotal)}</span>
+          </div>
+          <Link href="/checkout" className="ml-auto bg-rovi-800 hover:bg-rovi-600 active:scale-95 transition text-white font-black px-8 sm:px-12 py-3 rounded-lg inline-flex items-center gap-2">
+            Checkout<ChevronRight className="w-5 h-5" />
+          </Link>
+        </div>
+      </div>
+    </>
+  );
+}
+
 export function ProductCard({ p }: { p: Product }) {
-  const { addToCart, wishlist, toggleWishlist } = useStore();
-  const [added, setAdded] = useState(false);
+  const { wishlist, toggleWishlist } = useStore();
   const off = p.compareAt ? Math.round((1 - p.price / p.compareAt) * 100) : 0;
   const stock = p.stockHighLevel + p.stockPlaza;
+  const wished = wishlist.includes(p.slug);
   return (
     <div className="group bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col transition duration-300 hover:shadow-2xl hover:-translate-y-1.5 hover:border-rovi-600">
       <Link href={`/product/${p.slug}`} className="relative block bg-white">
@@ -113,13 +151,12 @@ export function ProductCard({ p }: { p: Product }) {
         <Link href={`/product/${p.slug}`} className="text-sm font-semibold text-gray-800 line-clamp-2 hover:text-rovi-800 min-h-[40px]">{p.name}</Link>
         <div className="mt-1"><span className="font-black text-rovi-900">{fmt(p.price)}</span>
           {p.compareAt && <span className="text-xs text-gray-400 line-through ml-2">{fmt(p.compareAt)}</span>}</div>
-        <div className={`text-xs mt-0.5 ${stock > 0 ? "text-green-700" : "text-red-600 font-bold"}`}>{stock > 0 ? "In stock" : "Out of stock"}{p.rx ? " · Prescription required" : ""}</div>
+        <div className={`text-xs mt-0.5 ${stock > 0 ? "text-green-700" : "text-red-600 font-bold"}`}>{stock > 0 ? "In stock" : "Out of stock"}</div>
         <div className="mt-auto pt-2 flex gap-2">
-          <button disabled={stock === 0} onClick={() => { addToCart(p.slug); setAdded(true); setTimeout(() => setAdded(false), 1200); }}
-            className="flex-1 bg-rovi-800 hover:bg-rovi-600 active:scale-95 transition disabled:bg-gray-300 text-white text-sm font-bold py-2 rounded-lg">
-            {added ? "✓ Added" : "Add to Cart"}</button>
+          <AddToCartButton slug={p.slug} stock={stock} />
           <button aria-label="wishlist" onClick={() => toggleWishlist(p.slug)}
-            className={`px-2.5 rounded-lg border transition hover:scale-110 ${wishlist.includes(p.slug) ? "text-red-600 border-red-300 bg-red-50" : "text-gray-500 border-gray-300"}`}>♥</button>
+            className={`px-2.5 rounded-lg border transition hover:scale-110 ${wished ? "text-red-600 border-red-300 bg-red-50" : "text-gray-500 border-gray-300"}`}>
+            <Heart className="w-4 h-4" fill={wished ? "currentColor" : "none"} /></button>
         </div>
       </div>
     </div>
@@ -135,8 +172,8 @@ export function Slider({ title, products, dark, mint }: { title: string; product
       <div className="flex items-center justify-between mb-3">
         <h2 className={`text-lg sm:text-xl font-black ${dark ? "text-white" : "text-rovi-950"}`}>{title}</h2>
         <div className="flex gap-2">
-          <button aria-label={`Slide ${title} left`} onClick={() => slide(-1)} className="w-9 h-9 rounded-full bg-white shadow font-black text-rovi-900 hover:scale-110 transition">‹</button>
-          <button aria-label={`Slide ${title} right`} onClick={() => slide(1)} className="w-9 h-9 rounded-full bg-white shadow font-black text-rovi-900 hover:scale-110 transition">›</button>
+          <button aria-label={`Slide ${title} left`} onClick={() => slide(-1)} className="w-9 h-9 rounded-full bg-white shadow text-rovi-900 grid place-items-center hover:scale-110 transition"><ChevronLeft className="w-5 h-5" /></button>
+          <button aria-label={`Slide ${title} right`} onClick={() => slide(1)} className="w-9 h-9 rounded-full bg-white shadow text-rovi-900 grid place-items-center hover:scale-110 transition"><ChevronRight className="w-5 h-5" /></button>
         </div>
       </div>
       <div ref={ref} className="flex gap-3 overflow-x-auto scroll-smooth pb-2 snap-x">
@@ -156,11 +193,11 @@ export function MapBlock() {
       <div className="md:col-span-2 space-y-3">
         {BRANCHES.map(b => (
           <div key={b.id} className="bg-white rounded-2xl border border-gray-200 p-4 transition hover:shadow-xl hover:-translate-y-0.5">
-            <h3 className="font-black text-rovi-950">📍 {b.name}</h3>
+            <h3 className="font-black text-rovi-950 flex items-center gap-1.5"><MapPin className="w-4 h-4 text-rovi-700" />{b.name}</h3>
             <p className="text-sm text-gray-600 mt-1">{b.address}</p>
             <p className="text-sm text-gray-600">Open daily 7:00 AM–11:00 PM · {PHONE}</p>
             <a target="_blank" rel="noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(b.address)}`}
-              className="inline-block mt-3 bg-rovi-800 hover:bg-rovi-600 transition text-white text-sm font-bold px-4 py-2 rounded-lg">Get Directions on Google Maps</a>
+              className="inline-flex items-center gap-1.5 mt-3 bg-rovi-800 hover:bg-rovi-600 transition text-white text-sm font-bold px-4 py-2 rounded-lg"><Navigation className="w-4 h-4" />Get Directions on Google Maps</a>
           </div>
         ))}
       </div>
@@ -173,7 +210,7 @@ const RED_FLAGS = ["chest pain", "difficulty breathing", "can't breathe", "cant 
 function pharmacistReply(q: string): string {
   const s = q.toLowerCase();
   if (RED_FLAGS.some(f => s.includes(f)))
-    return "⚠️ Those symptoms can be an emergency. Please go to the nearest hospital emergency unit now, or call Rovi Pharmacy on " + PHONE + " immediately. Do not wait for an online reply.";
+    return "Those symptoms can be an emergency. Please go to the nearest hospital emergency unit now, or call Rovi Pharmacy on " + PHONE + " immediately. Do not wait for an online reply.";
   if (s.includes("paracetamol") && s.includes("ibuprofen"))
     return "Paracetamol and ibuprofen are different pain relievers and are sometimes used together by adults when each is taken exactly as directed on its label — but it depends on your age, weight, other medicines, and conditions like ulcer, asthma, kidney or liver problems. I can't prescribe or set your dose here. Please read both labels, never exceed the stated maximum, and talk to our pharmacist (request a callback below) or your doctor before combining them, especially for children or in pregnancy.";
   if (s.includes("pregnan"))
@@ -181,9 +218,9 @@ function pharmacistReply(q: string): string {
   if (s.includes("child") || s.includes("baby") || s.includes("infant"))
     return "Children's dosing is by age and weight, so please don't guess from an adult dose. Check the product label for the child's age/weight band, and request a callback below so our pharmacist can confirm the right product and dose.";
   if (s.includes("antibiotic") || s.includes("amox") || s.includes("augmentin") || s.includes("cipro") || s.includes("flagyl") || s.includes("zithro"))
-    return "Antibiotics are prescription-only at Rovi: you'll need a valid prescription, and our pharmacist verifies it before collection or delivery. Please don't self-medicate with antibiotics — wrong choice or dose drives resistance and can hide serious illness. Request a callback and our pharmacist will advise on next steps.";
+    return "Please don't self-medicate with antibiotics — the wrong choice or dose drives resistance and can hide serious illness. Talk to our pharmacist first (request a callback below) or your doctor so you get the right medicine and dose.";
   if (s.includes("malaria") || s.includes("coartem"))
-    return "Suspected malaria should be tested first (RDT/microscopy) before treatment. Coartem is prescription-only here and needs pharmacist verification. If fever is severe, or there's vomiting, confusion or convulsions, go to hospital immediately. Otherwise request a callback and we'll guide you.";
+    return "Suspected malaria should be tested first (RDT/microscopy) before treatment. If fever is severe, or there's vomiting, confusion or convulsions, go to hospital immediately. Otherwise request a callback and our pharmacist will guide you.";
   if (s.includes("blood pressure") || s.includes("bp monitor") || s.includes("omron"))
     return "For home BP readings: sit quietly 5 minutes, feet flat, cuff on bare upper arm at heart level, no talking, take 2 readings 1 minute apart. A single high reading isn't a diagnosis — if readings stay ≥140/90, or you have chest pain, severe headache or vision changes, see a doctor urgently. We stock Omron upper-arm monitors; ask us in store for a demo.";
   if (s.includes("delivery") || s.includes("pickup") || s.includes("collect"))
@@ -194,7 +231,7 @@ function pharmacistReply(q: string): string {
 }
 
 export function Consultant() {
-  const { addConsultation } = useStore();
+  const { addConsultation, cartCount } = useStore();
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<"chat" | "callback">("chat");
   const [msgs, setMsgs] = useState<{ from: string; text: string }[]>([{ from: "pharmacist", text: "Hello, I'm your Rovi pharmaceutical consultant. Ask me a general medicine question, or request a callback and we'll phone you. In an emergency, go to hospital first." }]);
@@ -213,15 +250,15 @@ export function Consultant() {
   };
   return (
     <>
-      <button onClick={() => setOpen(true)} className="fixed bottom-5 right-5 z-50 bg-rovi-800 hover:bg-rovi-600 hover:scale-105 active:scale-95 transition text-white font-bold px-4 py-3 rounded-full shadow-2xl">
-        💬 Talk to a Pharmacist
+      <button onClick={() => setOpen(true)} className={`fixed right-5 z-50 bg-rovi-800 hover:bg-rovi-600 hover:scale-105 active:scale-95 transition text-white font-bold px-4 py-3 rounded-full shadow-2xl inline-flex items-center gap-2 ${cartCount > 0 ? "bottom-24" : "bottom-5"}`}>
+        <MessageCircle className="w-5 h-5" />Talk to a Pharmacist
       </button>
       {open && (
         <div className="fixed inset-0 z-50 bg-black/50 grid place-items-end sm:place-items-center p-0 sm:p-4" onClick={() => setOpen(false)}>
           <div className="bg-white w-full sm:max-w-md h-[85vh] sm:h-[600px] sm:rounded-2xl rounded-t-2xl flex flex-col overflow-hidden" onClick={e => e.stopPropagation()}>
             <div className="bg-rovi-900 text-white p-4 flex items-center justify-between">
               <div><div className="font-black">Talk to a Pharmaceutical Consultant</div><div className="text-xs text-mint">General guidance only — not a diagnosis or prescription</div></div>
-              <button onClick={() => setOpen(false)} className="text-2xl leading-none hover:scale-125 transition">×</button>
+              <button onClick={() => setOpen(false)} aria-label="Close" className="hover:scale-125 transition"><X className="w-6 h-6" /></button>
             </div>
             <div className="flex border-b text-sm font-bold">
               <button onClick={() => setTab("chat")} className={`flex-1 py-2.5 ${tab === "chat" ? "text-rovi-800 border-b-4 border-rovi-700" : "text-gray-500"}`}>Chat now</button>
@@ -241,7 +278,7 @@ export function Consultant() {
               </>
             ) : sent ? (
               <div className="flex-1 grid place-items-center p-6 text-center">
-                <div><div className="text-5xl">✅</div><p className="font-bold mt-2">Callback requested.</p>
+                <div><BadgeCheck className="w-14 h-14 text-rovi-700 mx-auto" /><p className="font-bold mt-2">Callback requested.</p>
                 <p className="text-sm text-gray-600">Our pharmaceutical consultant will call you during opening hours (7 AM–11 PM). For urgent help call {PHONE}.</p></div>
               </div>
             ) : (

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
-import { Header, Footer, Consultant } from "@/components/ui";
+import { Header, Footer, Consultant, StickyCheckoutBar } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Rovi Pharmacy — Your Health. Your Pharmacy. Just a Click Away.",
@@ -16,6 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main className="min-h-[60vh]">{children}</main>
           <Footer />
+          <StickyCheckoutBar />
           <Consultant />
         </StoreProvider>
       </body>

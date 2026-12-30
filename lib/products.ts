@@ -14,8 +14,8 @@ export const PRODUCTS:Product[]=[
   "packSize": "100 Ml In 1 Bottle",
   "genericName": "Amoxicillin 400mg/5ml",
   "composition": "Amoxicillin 400 mg/5mL",
-  "description": "Amoxicillin 400mg/5ml by DirectRx. Pack: 100 Ml In 1 Bottle. Prescription-only medicine: a valid prescription and pharmacist verification are required before collection or delivery. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/amoxil"
+  "description": "Amoxicillin 400mg/5ml by DirectRx. Pack: 100 Ml In 1 Bottle. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
+  "image": "/products/amoxil.jpg"
  },
  {
   "slug": "cipro",
@@ -31,8 +31,8 @@ export const PRODUCTS:Product[]=[
   "packSize": "100 Tablet, Film Coated In 1 Bottle, Plastic",
   "genericName": "Ciprofloxacin 500mg",
   "composition": "Ciprofloxacin Hydrochloride 500 mg",
-  "description": "Ciprofloxacin 500mg by Bayer HealthCare Pharmaceuticals Inc.. Pack: 100 Tablet, Film Coated In 1 Bottle, Plastic. Prescription-only medicine: a valid prescription and pharmacist verification are required before collection or delivery. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/cipro"
+  "description": "Ciprofloxacin 500mg by Bayer HealthCare Pharmaceuticals Inc.. Pack: 100 Tablet, Film Coated In 1 Bottle, Plastic. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
+  "image": "/products/cipro.jpg"
  },
  {
   "slug": "aveeno-baby-eczema",
@@ -49,7 +49,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Colloidal oatmeal baby eczema cream",
   "composition": "Oatmeal 10 mg/g",
   "description": "Colloidal oatmeal baby eczema cream by Kenvue Brands LLC. Pack: 14 G In 1 Tube. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/aveeno-baby-eczema"
+  "image": "/products/aveeno-baby-eczema.jpg"
  },
  {
   "slug": "cerave-acne-foaming-cleanser",
@@ -66,7 +66,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Benzoyl Peroxide 4% cleanser",
   "composition": "Benzoyl Peroxide 40 mg/mL",
   "description": "Benzoyl Peroxide 4% cleanser by L'Oreal USA Products Inc. Pack: 150 Ml In 1 Tube. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/cerave-acne-foaming-cleanser"
+  "image": "/products/cerave-acne-foaming-cleanser.jpg"
  },
  {
   "slug": "natures-bounty-vitamin-d3",
@@ -83,7 +83,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Vitamin D3 softgels",
   "composition": "Vitamin D3 softgels",
   "description": "Vitamin D3 softgels by Nature's Bounty. Pack: 150 softgels. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Demo catalogue entry for the proposal \u2014 final range and prices to be confirmed with Rovi Pharmacy before launch.",
-  "image": "/api/img/natures-bounty-vitamin-d3"
+  "image": "/products/natures-bounty-vitamin-d3.jpg"
  },
  {
   "slug": "zyrtec-allergy",
@@ -100,7 +100,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Cetirizine 10mg",
   "composition": "Cetirizine Hydrochloride 10 mg",
   "description": "Cetirizine 10mg by Kenvue Brands LLC. Pack: 1 Tablet, Film Coated In 1 Blister Pack. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/zyrtec-allergy"
+  "image": "/products/zyrtec-allergy.jpg"
  },
  {
   "slug": "braun-thermoscan",
@@ -117,7 +117,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Infrared ear thermometer",
   "composition": "Infrared ear thermometer",
   "description": "Infrared ear thermometer by Braun. Pack: 1 thermometer with lens filters. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Demo catalogue entry for the proposal \u2014 final range and prices to be confirmed with Rovi Pharmacy before launch.",
-  "image": "/api/img/braun-thermoscan"
+  "image": "/products/braun-thermoscan.jpg"
  },
  {
   "slug": "cetaphil-soothing-gel-cream",
@@ -134,7 +134,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Allantoin soothing gel cream",
   "composition": "Allantoin 5 mg/g",
   "description": "Allantoin soothing gel cream by Galderma Laboratories, L.P.. Pack: 10 G In 1 Tube. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/cetaphil-soothing-gel-cream"
+  "image": "/products/cetaphil-soothing-gel-cream.jpg"
  },
  {
   "slug": "ventolin-hfa",
@@ -150,8 +150,8 @@ export const PRODUCTS:Product[]=[
   "packSize": "200 Aerosol, Metered In 1 Inhaler",
   "genericName": "Salbutamol (Albuterol) inhaler",
   "composition": "Albuterol Sulfate 90 ug",
-  "description": "Salbutamol (Albuterol) inhaler by GlaxoSmithKline LLC. Pack: 200 Aerosol, Metered In 1 Inhaler. Prescription-only medicine: a valid prescription and pharmacist verification are required before collection or delivery. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/ventolin-hfa"
+  "description": "Salbutamol (Albuterol) inhaler by GlaxoSmithKline LLC. Pack: 200 Aerosol, Metered In 1 Inhaler. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
+  "image": "/products/ventolin-hfa.jpg"
  },
  {
   "slug": "tums",
@@ -168,7 +168,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Calcium Carbonate 750mg antacid",
   "composition": "Calcium Carbonate 750 mg",
   "description": "Calcium Carbonate 750mg antacid by Haleon US Holdings LLC. Pack: 70 Tablet In 1 Bottle. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/tums"
+  "image": "/products/tums.jpg"
  },
  {
   "slug": "mylicon-infants",
@@ -185,7 +185,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Simethicone infant drops",
   "composition": "Dimethicone 20 mg/.3mL",
   "description": "Simethicone infant drops by Infirst Healthcare. Pack: 15 Ml In 1 Bottle, Dropper. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/mylicon-infants"
+  "image": "/products/mylicon-infants.jpg"
  },
  {
   "slug": "norvasc",
@@ -201,8 +201,8 @@ export const PRODUCTS:Product[]=[
   "packSize": "90 Tablet In 1 Bottle",
   "genericName": "Amlodipine 5mg",
   "composition": "Amlodipine Besylate 5 mg",
-  "description": "Amlodipine 5mg by Pfizer Laboratories Div Pfizer Inc. Pack: 90 Tablet In 1 Bottle. Prescription-only medicine: a valid prescription and pharmacist verification are required before collection or delivery. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/norvasc"
+  "description": "Amlodipine 5mg by Pfizer Laboratories Div Pfizer Inc. Pack: 90 Tablet In 1 Bottle. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
+  "image": "/products/norvasc.jpg"
  },
  {
   "slug": "cozaar",
@@ -218,8 +218,8 @@ export const PRODUCTS:Product[]=[
   "packSize": "30 Tablet, Film Coated In 1 Bottle",
   "genericName": "Losartan Potassium 50mg",
   "composition": "Losartan Potassium 50 mg",
-  "description": "Losartan Potassium 50mg by Organon LLC. Pack: 30 Tablet, Film Coated In 1 Bottle. Prescription-only medicine: a valid prescription and pharmacist verification are required before collection or delivery. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/cozaar"
+  "description": "Losartan Potassium 50mg by Organon LLC. Pack: 30 Tablet, Film Coated In 1 Bottle. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
+  "image": "/products/cozaar.jpg"
  },
  {
   "slug": "zacurate-pulse-oximeter",
@@ -236,7 +236,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Fingertip pulse oximeter",
   "composition": "Fingertip pulse oximeter",
   "description": "Fingertip pulse oximeter by Zacurate. Pack: 1 device with lanyard. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Demo catalogue entry for the proposal \u2014 final range and prices to be confirmed with Rovi Pharmacy before launch.",
-  "image": "/api/img/zacurate-pulse-oximeter"
+  "image": "/products/zacurate-pulse-oximeter.jpg"
  },
  {
   "slug": "lotrimin-ultra",
@@ -253,7 +253,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Butenafine Hydrochloride 1% cream",
   "composition": "Butenafine Hydrochloride 1 g/100g",
   "description": "Butenafine Hydrochloride 1% cream by Bayer Healthcare LLC.. Pack: 20 G In 1 Tube, With Applicator. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/lotrimin-ultra"
+  "image": "/products/lotrimin-ultra.jpg"
  },
  {
   "slug": "vicks-vaporub",
@@ -270,7 +270,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Camphor + eucalyptus + menthol ointment",
   "composition": "Camphor (Synthetic) 0.047 g/g; Eucalyptus Oil 0.012 g/g; Menthol 0.026 g/g",
   "description": "Camphor + eucalyptus + menthol ointment by Procter & Gamble Manufactura S de RL de CV. Pack: 50 G In 1 Jar. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/vicks-vaporub"
+  "image": "/products/vicks-vaporub.jpg"
  },
  {
   "slug": "robitussin-cough-dm",
@@ -287,7 +287,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Dextromethorphan + Guaifenesin cough syrup",
   "composition": "Dextromethorphan Hydrobromide 20 mg/20mL; Guaifenesin 400 mg/20mL",
   "description": "Dextromethorphan + Guaifenesin cough syrup by Haleon US Holdings LLC. Pack: 118 Ml In 1 Bottle. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/robitussin-cough-dm"
+  "image": "/products/robitussin-cough-dm.jpg"
  },
  {
   "slug": "listerine-cool-mint",
@@ -304,7 +304,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Antiseptic mouthwash",
   "composition": "Eucalyptol 0.92 mg/mL; Menthol, Unspecified Form 0.42 mg/mL; Methyl Salicylate 0.6 mg/mL; Thymol 0.64 mg/mL",
   "description": "Antiseptic mouthwash by Kenvue Brands LLC. Pack: 946.353 Ml In 1 Bottle. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/listerine-cool-mint"
+  "image": "/products/listerine-cool-mint.jpg"
  },
  {
   "slug": "benadryl-allergy",
@@ -321,7 +321,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Diphenhydramine 25mg",
   "composition": "Diphenhydramine 25mg",
   "description": "Diphenhydramine 25mg by Kenvue Brands LLC. Pack: 12 Tablet, Film Coated In 1 Blister Pack. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/benadryl-allergy"
+  "image": "/products/benadryl-allergy.jpg"
  },
  {
   "slug": "cortizone-10",
@@ -338,7 +338,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Hydrocortisone 1% anti-itch cream",
   "composition": "Hydrocortisone 1 g/100g",
   "description": "Hydrocortisone 1% anti-itch cream by Chattem, Inc.. Pack: 28 G In 1 Tube. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/cortizone-10"
+  "image": "/products/cortizone-10.jpg"
  },
  {
   "slug": "albenza",
@@ -354,8 +354,8 @@ export const PRODUCTS:Product[]=[
   "packSize": "2 Tablet, Film Coated In 1 Bottle",
   "genericName": "Albendazole 200mg",
   "composition": "Albendazole 200 mg",
-  "description": "Albendazole 200mg by Amneal Pharmaceuticals LLC. Pack: 2 Tablet, Film Coated In 1 Bottle. Prescription-only medicine: a valid prescription and pharmacist verification are required before collection or delivery. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/albenza"
+  "description": "Albendazole 200mg by Amneal Pharmaceuticals LLC. Pack: 2 Tablet, Film Coated In 1 Bottle. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
+  "image": "/products/albenza.jpg"
  },
  {
   "slug": "accu-chek-glucometer",
@@ -372,7 +372,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Blood glucose meter kit with strips",
   "composition": "Blood glucose meter kit with strips",
   "description": "Blood glucose meter kit with strips by Roche. Pack: Meter + test strips + lancets. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Demo catalogue entry for the proposal \u2014 final range and prices to be confirmed with Rovi Pharmacy before launch.",
-  "image": "/api/img/accu-chek-glucometer"
+  "image": "/products/accu-chek-glucometer.jpg"
  },
  {
   "slug": "band-aid-antiseptic-spray",
@@ -389,7 +389,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Benzalkonium Chloride antiseptic spray",
   "composition": "Pramoxine Hydrochloride 10 mg/mL; Benzalkonium Chloride 1.3 mg/mL",
   "description": "Benzalkonium Chloride antiseptic spray by Kenvue Brands LLC. Pack: 237 Ml In 1 Bottle, Spray. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/band-aid-antiseptic-spray"
+  "image": "/products/band-aid-antiseptic-spray.jpg"
  },
  {
   "slug": "panadol-extra-strength",
@@ -406,7 +406,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Paracetamol (Acetaminophen) 500mg",
   "composition": "Acetaminophen 500 mg",
   "description": "Paracetamol (Acetaminophen) 500mg by Haleon US Holdings LLC. Pack: 24 Tablet, Film Coated In 1 Bottle. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/panadol-extra-strength"
+  "image": "/products/panadol-extra-strength.jpg"
  },
  {
   "slug": "panoxyl-acne-foaming-wash",
@@ -423,7 +423,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Benzoyl Peroxide 10% foaming wash",
   "composition": "Benzoyl Peroxide 12.6 g/113g",
   "description": "Benzoyl Peroxide 10% foaming wash by Crown Laboratories. Pack: 43 G In 1 Carton. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/panoxyl-acne-foaming-wash"
+  "image": "/products/panoxyl-acne-foaming-wash.jpg"
  },
  {
   "slug": "colgate-total",
@@ -440,7 +440,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Fluoride anticavity toothpaste",
   "composition": "Stannous Fluoride 1.1 mg/g",
   "description": "Fluoride anticavity toothpaste by Colgate-Palmolive Company. Pack: 24.9 G In 1 Tube. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/colgate-total"
+  "image": "/products/colgate-total.jpg"
  },
  {
   "slug": "prilosec-otc",
@@ -457,7 +457,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Omeprazole 20mg",
   "composition": "Omeprazole Magnesium 20.6 mg",
   "description": "Omeprazole 20mg by The Procter & Gamble Manufacturing Company. Pack: 14 Tablet, Delayed Release In 1 Blister Pack. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/prilosec-otc"
+  "image": "/products/prilosec-otc.jpg"
  },
  {
   "slug": "claritin",
@@ -474,7 +474,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Loratadine 10mg",
   "composition": "Loratadine 10 mg",
   "description": "Loratadine 10mg by Bayer HealthCare LLC.. Pack: 1 Tablet In 1 Pouch. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/claritin"
+  "image": "/products/claritin.jpg"
  },
  {
   "slug": "halls-mentho-lyptus",
@@ -491,7 +491,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Menthol cough drops",
   "composition": "Menthol 5.4 mg",
   "description": "Menthol cough drops by Mondelez Global LLC. Pack: 30 Lozenge In 1 Bag. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/halls-mentho-lyptus"
+  "image": "/products/halls-mentho-lyptus.jpg"
  },
  {
   "slug": "voltaren-arthritis-gel",
@@ -508,7 +508,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Diclofenac Sodium 1% gel",
   "composition": "Diclofenac Sodium 10 mg/g",
   "description": "Diclofenac Sodium 1% gel by Haleon US Holdings LLC. Pack: 20 G In 1 Tube. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/voltaren-arthritis-gel"
+  "image": "/products/voltaren-arthritis-gel.jpg"
  },
  {
   "slug": "philips-nebuliser",
@@ -525,7 +525,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Compressor nebuliser with mask kit",
   "composition": "Compressor nebuliser with mask kit",
   "description": "Compressor nebuliser with mask kit by Philips. Pack: 1 machine with mask kit. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Demo catalogue entry for the proposal \u2014 final range and prices to be confirmed with Rovi Pharmacy before launch.",
-  "image": "/api/img/philips-nebuliser"
+  "image": "/products/philips-nebuliser.jpg"
  },
  {
   "slug": "mucinex",
@@ -542,7 +542,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Guaifenesin 600mg extended-release",
   "composition": "Guaifenesin 600 mg",
   "description": "Guaifenesin 600mg extended-release by Reckitt Benckiser LLC. Pack: 20 Tablet, Extended Release In 1 Blister Pack. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/mucinex"
+  "image": "/products/mucinex.jpg"
  },
  {
   "slug": "seven-seas-cod-liver-oil",
@@ -559,7 +559,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Cod liver oil + omega-3 capsules",
   "composition": "Cod liver oil + omega-3 capsules",
   "description": "Cod liver oil + omega-3 capsules by Seven Seas. Pack: 90 capsules. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Demo catalogue entry for the proposal \u2014 final range and prices to be confirmed with Rovi Pharmacy before launch.",
-  "image": "/api/img/seven-seas-cod-liver-oil"
+  "image": "/products/seven-seas-cod-liver-oil.jpg"
  },
  {
   "slug": "desitin-maximum-strength",
@@ -576,7 +576,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Zinc Oxide 40% diaper rash paste",
   "composition": "Zinc Oxide 400 mg/g",
   "description": "Zinc Oxide 40% diaper rash paste by Kenvue Brands LLC. Pack: 28 G In 1 Tube. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/desitin-maximum-strength"
+  "image": "/products/desitin-maximum-strength.jpg"
  },
  {
   "slug": "flagyl",
@@ -592,8 +592,8 @@ export const PRODUCTS:Product[]=[
   "packSize": "1 Capsule In 1 Blister Pack",
   "genericName": "Metronidazole 400mg",
   "composition": "Metronidazole 400 mg",
-  "description": "Metronidazole 400mg by Pfizer Laboratories Div Pfizer Inc. Pack: 1 Capsule In 1 Blister Pack. Prescription-only medicine: a valid prescription and pharmacist verification are required before collection or delivery. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/flagyl"
+  "description": "Metronidazole 400mg by Pfizer Laboratories Div Pfizer Inc. Pack: 1 Capsule In 1 Blister Pack. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
+  "image": "/products/flagyl.jpg"
  },
  {
   "slug": "centrum-adults",
@@ -610,7 +610,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Multivitamin / multimineral tablets",
   "composition": "Multivitamin / multimineral tablets",
   "description": "Multivitamin / multimineral tablets by Centrum. Pack: 200 tablets. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Demo catalogue entry for the proposal \u2014 final range and prices to be confirmed with Rovi Pharmacy before launch.",
-  "image": "/api/img/centrum-adults"
+  "image": "/products/centrum-adults.jpg"
  },
  {
   "slug": "biore-blemish-cleanser",
@@ -627,7 +627,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Salicylic Acid facial cleanser",
   "composition": "Salicylic Acid 4.3 g/200mL",
   "description": "Salicylic Acid facial cleanser by Kao USA Inc.. Pack: 200 Ml In 1 Bottle, With Applicator. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/biore-blemish-cleanser"
+  "image": "/products/biore-blemish-cleanser.jpg"
  },
  {
   "slug": "zithromax",
@@ -643,8 +643,8 @@ export const PRODUCTS:Product[]=[
   "packSize": "30 Tablet, Film Coated In 1 Bottle",
   "genericName": "Azithromycin 250mg",
   "composition": "Azithromycin Dihydrate 250 mg",
-  "description": "Azithromycin 250mg by Pfizer Laboratories Div Pfizer Inc. Pack: 30 Tablet, Film Coated In 1 Bottle. Prescription-only medicine: a valid prescription and pharmacist verification are required before collection or delivery. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/zithromax"
+  "description": "Azithromycin 250mg by Pfizer Laboratories Div Pfizer Inc. Pack: 30 Tablet, Film Coated In 1 Bottle. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
+  "image": "/products/zithromax.jpg"
  },
  {
   "slug": "nature-made-vitamin-c",
@@ -661,7 +661,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Vitamin C 1000mg tablets",
   "composition": "Vitamin C 1000mg tablets",
   "description": "Vitamin C 1000mg tablets by Nature Made. Pack: 100 tablets. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Demo catalogue entry for the proposal \u2014 final range and prices to be confirmed with Rovi Pharmacy before launch.",
-  "image": "/api/img/nature-made-vitamin-c"
+  "image": "/products/nature-made-vitamin-c.jpg"
  },
  {
   "slug": "neosporin-original",
@@ -678,7 +678,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Triple antibiotic ointment",
   "composition": "Bacitracin Zinc 400 [iU]/g; Neomycin Sulfate 3.5 mg/g; Polymyxin B Sulfate 5000 [iU]/g",
   "description": "Triple antibiotic ointment by Kenvue Brands LLC. Pack: 28.3 G In 1 Tube. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/neosporin-original"
+  "image": "/products/neosporin-original.jpg"
  },
  {
   "slug": "augmentin",
@@ -694,8 +694,8 @@ export const PRODUCTS:Product[]=[
   "packSize": "75 Ml In 1 Bottle",
   "genericName": "Amoxicillin + Clavulanate suspension",
   "composition": "Amoxicillin 125 mg/5mL; Clavulanate Potassium 31.25 mg/5mL",
-  "description": "Amoxicillin + Clavulanate suspension by Allegis Holdings, LLC. Pack: 75 Ml In 1 Bottle. Prescription-only medicine: a valid prescription and pharmacist verification are required before collection or delivery. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/augmentin"
+  "description": "Amoxicillin + Clavulanate suspension by Allegis Holdings, LLC. Pack: 75 Ml In 1 Bottle. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
+  "image": "/products/augmentin.jpg"
  },
  {
   "slug": "lipitor",
@@ -711,8 +711,8 @@ export const PRODUCTS:Product[]=[
   "packSize": "90 Tablet, Film Coated In 1 Bottle",
   "genericName": "Atorvastatin 20mg",
   "composition": "Atorvastatin Calcium Trihydrate 20 mg",
-  "description": "Atorvastatin 20mg by Viatris Specialty LLC. Pack: 90 Tablet, Film Coated In 1 Bottle. Prescription-only medicine: a valid prescription and pharmacist verification are required before collection or delivery. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/lipitor"
+  "description": "Atorvastatin 20mg by Viatris Specialty LLC. Pack: 90 Tablet, Film Coated In 1 Bottle. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
+  "image": "/products/lipitor.jpg"
  },
  {
   "slug": "aquaphor-healing-ointment",
@@ -729,7 +729,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Petrolatum skin protectant ointment",
   "composition": "Petrolatum 41 g/100g",
   "description": "Petrolatum skin protectant ointment by Beiersdorf Inc. Pack: 396 G In 1 Jar. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/aquaphor-healing-ointment"
+  "image": "/products/aquaphor-healing-ointment.jpg"
  },
  {
   "slug": "monistat-7",
@@ -746,7 +746,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Miconazole Nitrate 2% cream",
   "composition": "Miconazole Nitrate 20 mg/g",
   "description": "Miconazole Nitrate 2% cream by Insight Pharmaceuticals LLC. Pack: 45 G In 1 Tube, With Applicator. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/monistat-7"
+  "image": "/products/monistat-7.jpg"
  },
  {
   "slug": "flonase",
@@ -763,7 +763,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Fluticasone Propionate nasal spray",
   "composition": "Fluticasone Propionate 50 ug",
   "description": "Fluticasone Propionate nasal spray by Haleon US Holdings LLC. Pack: 30 Spray, Metered In 1 Bottle. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/flonase"
+  "image": "/products/flonase.jpg"
  },
  {
   "slug": "omron-bp-monitor",
@@ -780,7 +780,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Automatic upper-arm BP monitor",
   "composition": "Automatic upper-arm BP monitor",
   "description": "Automatic upper-arm BP monitor by Omron. Pack: 1 monitor with cuff. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Demo catalogue entry for the proposal \u2014 final range and prices to be confirmed with Rovi Pharmacy before launch.",
-  "image": "/api/img/omron-bp-monitor"
+  "image": "/products/omron-bp-monitor.jpg"
  },
  {
   "slug": "coartem",
@@ -796,8 +796,8 @@ export const PRODUCTS:Product[]=[
   "packSize": "24 Tablet In 1 Bottle",
   "genericName": "Artemether 20mg + Lumefantrine 120mg",
   "composition": "Artemether 20 mg; Lumefantrine 120 mg",
-  "description": "Artemether 20mg + Lumefantrine 120mg by Novartis Pharmaceuticals Corporation. Pack: 24 Tablet In 1 Bottle. Prescription-only medicine: a valid prescription and pharmacist verification are required before collection or delivery. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/coartem"
+  "description": "Artemether 20mg + Lumefantrine 120mg by Novartis Pharmaceuticals Corporation. Pack: 24 Tablet In 1 Bottle. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
+  "image": "/products/coartem.jpg"
  },
  {
   "slug": "differin-gel",
@@ -814,7 +814,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Adapalene 0.1% acne gel",
   "composition": "Adapalene 1 mg/g",
   "description": "Adapalene 0.1% acne gel by Galderma Laboratories, L.P.. Pack: 2 G In 1 Tube. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/differin-gel"
+  "image": "/products/differin-gel.jpg"
  },
  {
   "slug": "advil",
@@ -831,7 +831,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Ibuprofen 200mg",
   "composition": "Ibuprofen 200 mg",
   "description": "Ibuprofen 200mg by Haleon US Holdings LLC. Pack: 24 Tablet, Coated In 1 Bottle. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/advil"
+  "image": "/products/advil.jpg"
  },
  {
   "slug": "synthroid",
@@ -847,8 +847,8 @@ export const PRODUCTS:Product[]=[
   "packSize": "10 Tablet In 1 Blister Pack",
   "genericName": "Levothyroxine Sodium 25mcg",
   "composition": "Levothyroxine Sodium 25 ug",
-  "description": "Levothyroxine Sodium 25mcg by AbbVie Inc.. Pack: 10 Tablet In 1 Blister Pack. Prescription-only medicine: a valid prescription and pharmacist verification are required before collection or delivery. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/synthroid"
+  "description": "Levothyroxine Sodium 25mcg by AbbVie Inc.. Pack: 10 Tablet In 1 Blister Pack. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
+  "image": "/products/synthroid.jpg"
  },
  {
   "slug": "betadine-solution",
@@ -865,7 +865,7 @@ export const PRODUCTS:Product[]=[
   "genericName": "Povidone-Iodine 10% antiseptic",
   "composition": "Povidone-Iodine 10 mg/mL",
   "description": "Povidone-Iodine 10% antiseptic by Atlantis Consumer Healthcare, Inc.. Pack: 237 Ml In 1 Bottle. Available without a prescription. Always read the label and follow your pharmacist's or doctor's advice. Product data: openFDA NDC directory (proposal catalogue).",
-  "image": "/api/img/betadine-solution"
+  "image": "/products/betadine-solution.jpg"
  }
 ];
 export const CATEGORIES=["Prescription Medicines", "Over-the-Counter Medicines", "Vitamins & Supplements", "Personal Care", "Baby & Mother Care", "Medical Equipment", "First Aid", "Beauty & Wellness", "Healthcare Essentials"];

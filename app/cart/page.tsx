@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useStore, fmt, totals } from "@/lib/store";
+import { Minus, Plus, ShoppingCart } from "lucide-react";
 
 export default function Cart() {
   const { cart, products, setQty, removeFromCart } = useStore();
@@ -10,7 +11,7 @@ export default function Cart() {
   const t = totals(cart, products, applied, "pickup");
   if (!cart.length) return (
     <div className="max-w-2xl mx-auto p-10 text-center">
-      <div className="text-6xl">🛒</div><h1 className="font-black text-2xl mt-3">Your cart is empty</h1>
+      <ShoppingCart className="w-16 h-16 text-rovi-800 mx-auto" strokeWidth={1.5} /><h1 className="font-black text-2xl mt-3">Your cart is empty</h1>
       <Link href="/shop" className="inline-block mt-4 bg-rovi-800 text-white font-bold px-6 py-3 rounded-lg hover:bg-rovi-600 transition">Start shopping</Link>
     </div>);
   return (
@@ -28,9 +29,9 @@ export default function Cart() {
               <button onClick={() => removeFromCart(l.slug)} className="text-xs text-red-600 font-semibold hover:underline">Remove</button>
             </div>
             <div className="flex items-center border rounded-lg">
-              <button onClick={() => setQty(l.slug, l.qty - 1)} className="px-2.5 py-1.5 font-black hover:bg-rovi-50">−</button>
+              <button aria-label="Decrease quantity" onClick={() => setQty(l.slug, l.qty - 1)} className="px-2.5 py-1.5 hover:bg-rovi-50"><Minus className="w-4 h-4" /></button>
               <span className="px-2 font-bold text-sm">{l.qty}</span>
-              <button onClick={() => setQty(l.slug, l.qty + 1)} className="px-2.5 py-1.5 font-black hover:bg-rovi-50">+</button>
+              <button aria-label="Increase quantity" onClick={() => setQty(l.slug, l.qty + 1)} className="px-2.5 py-1.5 hover:bg-rovi-50"><Plus className="w-4 h-4" /></button>
             </div>
             <div className="font-black w-24 text-right hidden sm:block">{fmt(l.product.price * l.qty)}</div>
           </div>
@@ -40,8 +41,8 @@ export default function Cart() {
         <h2 className="font-black text-lg text-rovi-950">Order Summary</h2>
         <form className="flex gap-2 mt-3" onSubmit={e => {
           e.preventDefault();
-          if (promo.trim().toUpperCase() === "ROVI10") { setApplied("ROVI10"); setMsg("✅ ROVI10 applied — 10% off."); }
-          else { setApplied(""); setMsg("❌ That promo code is not valid."); }
+          if (promo.trim().toUpperCase() === "ROVI10") { setApplied("ROVI10"); setMsg("ROVI10 applied — 10% off."); }
+          else { setApplied(""); setMsg("That promo code is not valid."); }
         }}>
           <input value={promo} onChange={e => setPromo(e.target.value)} placeholder="Promo code (try ROVI10)" className="flex-1 min-w-0 border rounded-lg px-3 py-2 text-sm" />
           <button className="bg-rovi-800 hover:bg-rovi-600 transition text-white font-bold px-3 rounded-lg text-sm">Apply</button>

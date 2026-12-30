@@ -10,17 +10,16 @@ function StaffInner() {
   const verify = (e: React.FormEvent) => {
     e.preventDefault();
     const o = orders.find(x => x.code.toUpperCase() === code.trim().toUpperCase());
-    if (!o) { setResult({ ok: false, msg: "❌ ORDER NOT FOUND — check the code and try again." }); return; }
-    if (o.status === "Collected") { setResult({ ok: false, msg: "❌ ALREADY COLLECTED — this code has been used and is invalid.", order: o }); return; }
-    if (o.status === "Cancelled") { setResult({ ok: false, msg: "❌ ORDER CANCELLED — do not release.", order: o }); return; }
-    if (o.status === "Awaiting Pharmacy Review") { setResult({ ok: false, msg: "⛔ AWAITING PHARMACY REVIEW — prescription not yet approved. Do not release until an admin approves it.", order: o }); return; }
-    if (o.method !== "pickup") { setResult({ ok: false, msg: "❌ This is a delivery order, not a pickup order.", order: o }); return; }
-    setResult({ ok: true, msg: "✅ ORDER VERIFIED – READY FOR COLLECTION", order: o });
+    if (!o) { setResult({ ok: false, msg: "ORDER NOT FOUND — check the code and try again." }); return; }
+    if (o.status === "Collected") { setResult({ ok: false, msg: "ALREADY COLLECTED — this code has been used and is invalid.", order: o }); return; }
+    if (o.status === "Cancelled") { setResult({ ok: false, msg: "ORDER CANCELLED — do not release.", order: o }); return; }
+    if (o.method !== "pickup") { setResult({ ok: false, msg: "This is a delivery order, not a pickup order.", order: o }); return; }
+    setResult({ ok: true, msg: "ORDER VERIFIED – READY FOR COLLECTION", order: o });
   };
   const collect = () => {
     if (!result?.order) return;
     updateOrder(result.order.code, { status: "Collected", collectedAt: new Date().toISOString() });
-    setResult({ ok: false, msg: "📦 COLLECTED — code invalidated. Thank the customer!", order: { ...result.order, status: "Collected" } });
+    setResult({ ok: false, msg: "COLLECTED — code invalidated. Thank the customer!", order: { ...result.order, status: "Collected" } });
   };
   return (
     <div className="max-w-2xl mx-auto px-3 py-6">

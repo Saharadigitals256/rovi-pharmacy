@@ -2,8 +2,9 @@
 import React, { useMemo, useState } from "react";
 import { useStore, fmt } from "@/lib/store";
 import { PasscodeGate } from "@/components/ui";
+import { AlertTriangle, Store, Truck } from "lucide-react";
 
-const STATUSES = ["Order Placed", "Payment Confirmed", "Awaiting Pharmacy Review", "Processing", "Ready for Pickup", "Out for Delivery", "Collected", "Delivered", "Cancelled"];
+const STATUSES = ["Order Placed", "Payment Confirmed", "Processing", "Ready for Pickup", "Out for Delivery", "Collected", "Delivered", "Cancelled"];
 
 function AdminInner() {
   const { orders, consultations, products, updateOrder, updateConsultation, setOverride } = useStore();
@@ -14,7 +15,7 @@ function AdminInner() {
     <div className="max-w-7xl mx-auto px-3 sm:px-4 py-6">
       <h1 className="font-black text-2xl text-rovi-950">Admin Dashboard <span className="text-sm text-gray-500 font-semibold">(demo data, this browser)</span></h1>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
-        {[["Total sales (demo)", fmt(sales)], ["Orders", String(orders.length)], ["Awaiting review", String(orders.filter(o => o.status === "Awaiting Pharmacy Review").length)], ["New consultations", String(consultations.filter(c => c.status === "New").length)]].map(([t, v]) => (
+        {[["Total sales (demo)", fmt(sales)], ["Orders", String(orders.length)], ["Ready for pickup", String(orders.filter(o => o.status === "Ready for Pickup").length)], ["New consultations", String(consultations.filter(c => c.status === "New").length)]].map(([t, v]) => (
           <div key={t} className="bg-white rounded-2xl border border-gray-200 p-4 transition hover:shadow-xl hover:-translate-y-0.5">
             <div className="text-xs font-bold text-gray-500 uppercase">{t}</div><div className="font-black text-2xl text-rovi-900 mt-1">{v}</div>
           </div>
@@ -35,17 +36,12 @@ function AdminInner() {
             <div key={o.code} className="bg-white rounded-2xl border border-gray-200 p-4 transition hover:shadow-xl">
               <div className="flex flex-wrap gap-x-4 gap-y-1 items-center">
                 <span className="font-mono font-black">{o.code}</span><span className="font-bold">{o.name}</span><span className="text-sm text-gray-600">{o.phone}</span>
-                <span className="text-sm">{o.method === "pickup" ? `🏪 ${o.branch}` : `🛵 ${o.address}`}</span>
+                <span className="text-sm inline-flex items-center gap-1.5">{o.method === "pickup" ? <><Store className="w-4 h-4 text-rovi-700" />{o.branch}</> : <><Truck className="w-4 h-4 text-rovi-700" />{o.address}</>}</span>
                 <span className="ml-auto font-black text-rovi-900">{fmt(o.total)}</span>
               </div>
               <div className="text-sm text-gray-700 mt-1">{o.items.map(i => `${i.name} × ${i.qty}${i.rx ? " (Rx)" : ""}`).join(" · ")} · pickup fee {fmt(o.pickupFee)}{o.deliveryFee ? ` · delivery ${fmt(o.deliveryFee)}` : ""}</div>
-              {o.prescriptionNote && <div className="text-sm bg-amber-50 border border-amber-200 rounded-lg p-2 mt-2">📋 Prescription: {o.prescriptionNote}</div>}
               <div className="flex flex-wrap gap-2 mt-3 items-center">
-                <span className={`font-black text-sm ${o.status === "Awaiting Pharmacy Review" ? "text-amber-700" : "text-rovi-800"}`}>{o.status}</span>
-                {o.status === "Awaiting Pharmacy Review" && (
-                  <button onClick={() => updateOrder(o.code, { status: o.method === "pickup" ? "Ready for Pickup" : "Processing" })}
-                    className="bg-green-700 hover:bg-green-600 transition text-white text-sm font-bold px-3 py-1.5 rounded-lg">✓ Approve prescription</button>
-                )}
+                <span className="font-black text-sm text-rovi-800">{o.status}</span>
                 <select value={o.status} onChange={e => updateOrder(o.code, { status: e.target.value })} className="border rounded-lg px-2 py-1.5 text-sm font-semibold">
                   {STATUSES.map(s => <option key={s}>{s}</option>)}
                 </select>
@@ -78,7 +74,7 @@ function AdminInner() {
       {tab === "products" && (
         <div className="mt-4 space-y-4">
           <div className="bg-amber-50 border border-amber-300 rounded-2xl p-4">
-            <h2 className="font-black">⚠️ Low stock (≤10 across branches): {low.length}</h2>
+            <h2 className="font-black flex items-center gap-2"><AlertTriangle className="w-5 h-5 text-amber-600" />Low stock (≤10 across branches): {low.length}</h2>
             <p className="text-sm mt-1">{low.map(p => `${p.name} (${p.stockHighLevel + p.stockPlaza})`).join(" · ") || "None"}</p>
           </div>
           <div className="bg-white rounded-2xl border border-gray-200 overflow-x-auto hover:shadow-lg transition-shadow">
