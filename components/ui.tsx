@@ -142,7 +142,7 @@ export function ProductCard({ p }: { p: Product }) {
     <div className="group bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col transition duration-300 hover:shadow-2xl hover:-translate-y-1.5 hover:border-rovi-600">
       <Link href={`/product/${p.slug}`} className="relative block bg-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.image} alt={p.name} className="w-full h-44 object-contain p-3 transition duration-300 group-hover:scale-110" loading="lazy" />
+        <img src={p.image} alt={p.name} className="w-full h-44 object-contain p-3 transition duration-300 group-hover:scale-110" loading="eager" decoding="async" width={560} height={560} />
         {off > 0 && <span className="absolute top-2 left-2 bg-red-600 text-white text-xs font-black px-2 py-0.5 rounded">-{off}%</span>}
         {p.rx && <span className="absolute top-2 right-2 bg-rovi-900 text-white text-[11px] font-black px-2 py-0.5 rounded">Rx</span>}
       </Link>

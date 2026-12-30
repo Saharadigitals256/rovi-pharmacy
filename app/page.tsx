@@ -134,7 +134,7 @@ export default function Home() {
             <Link key={c} href={`/shop?category=${encodeURIComponent(c)}`} className="group w-32 text-center">
               <span className="block bg-rovi-50 rounded-2xl border border-gray-200 overflow-hidden transition group-hover:shadow-xl group-hover:-translate-y-1">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={catImage(c)} alt={c} className="w-full h-24 object-contain p-2 transition duration-300 group-hover:scale-110" loading="lazy" />
+                <img src={catImage(c)} alt={c} className="w-full h-24 object-contain p-2 transition duration-300 group-hover:scale-110" loading="eager" decoding="async" width={560} height={560} />
               </span>
               <span className="block text-xs font-bold text-gray-700 mt-2 group-hover:text-rovi-800">{c}</span>
             </Link>

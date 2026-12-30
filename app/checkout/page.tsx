@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useStore, fmt, totals, makeCode, Order } from "@/lib/store";
 import { BRANCHES } from "@/components/ui";
-import { Store, Truck } from "lucide-react";
+import { Store, Truck, Minus, Plus, Trash2, ShoppingCart } from "lucide-react";
 
 function CheckoutInner() {
   const params = useSearchParams();
   const router = useRouter();
-  const { cart, products, addOrder, clearCart } = useStore();
+  const { cart, products, addOrder, clearCart, setQty, removeFromCart } = useStore();
   const [method, setMethod] = useState<"pickup" | "delivery">("pickup");
   const [form, setForm] = useState({ name: "", phone: "", branch: BRANCHES[0].name, window: "Today, within 2 hours", address: "" });
   const [err, setErr] = useState(""); const [paying, setPaying] = useState(false);
@@ -79,9 +79,32 @@ function CheckoutInner() {
       </div>
       <aside className="bg-white rounded-2xl border border-gray-200 p-5 h-fit hover:shadow-xl transition-shadow">
         <h2 className="font-black text-lg text-rovi-950">Order Summary</h2>
-        <ul className="text-sm space-y-2 mt-3">
-          {t.lines.map(l => <li key={l.slug} className="flex justify-between gap-2"><span>{l.product.name} × {l.qty}{l.product.rx ? " (Rx)" : ""}</span><b>{fmt(l.product.price * l.qty)}</b></li>)}
+        <p className="text-xs text-gray-500 mt-1">You can edit your cart here — quantities and totals update instantly.</p>
+        <ul className="text-sm space-y-3 mt-3">
+          {t.lines.map(l => (
+            <li key={l.slug} className="flex gap-3 border border-gray-100 rounded-xl p-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={l.product.image} alt={l.product.name} width={56} height={56} loading="eager" className="w-14 h-14 object-contain bg-white rounded-lg shrink-0" />
+              <div className="flex-1 min-w-0">
+                <div className="flex justify-between gap-2">
+                  <span className="font-semibold leading-snug">{l.product.name}{l.product.rx ? " (Rx)" : ""}</span>
+                  <b className="shrink-0">{fmt(l.product.price * l.qty)}</b>
+                </div>
+                <div className="text-xs text-gray-500">{fmt(l.product.price)} each</div>
+                <div className="flex items-center gap-2 mt-1.5">
+                  <button type="button" aria-label={`Decrease quantity of ${l.product.name}`} onClick={() => setQty(l.slug, l.qty - 1)}
+                    className="w-7 h-7 grid place-items-center rounded-lg border border-gray-300 hover:border-rovi-600 hover:text-rovi-800 transition active:scale-95"><Minus className="w-4 h-4" /></button>
+                  <span className="font-black w-6 text-center" aria-label="Quantity">{l.qty}</span>
+                  <button type="button" aria-label={`Increase quantity of ${l.product.name}`} onClick={() => setQty(l.slug, l.qty + 1)}
+                    className="w-7 h-7 grid place-items-center rounded-lg border border-gray-300 hover:border-rovi-600 hover:text-rovi-800 transition active:scale-95"><Plus className="w-4 h-4" /></button>
+                  <button type="button" aria-label={`Remove ${l.product.name} from cart`} onClick={() => removeFromCart(l.slug)}
+                    className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-red-600 hover:text-red-800 transition"><Trash2 className="w-4 h-4" />Remove</button>
+                </div>
+              </div>
+            </li>
+          ))}
         </ul>
+        <Link href="/shop" className="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-rovi-800 hover:text-rovi-600"><ShoppingCart className="w-4 h-4" />Add more items</Link>
         <dl className="text-sm space-y-2 mt-4 border-t pt-3">
           <div className="flex justify-between"><dt>Subtotal</dt><dd className="font-bold">{fmt(t.subtotal)}</dd></div>
           {t.discount > 0 && <div className="flex justify-between text-green-700"><dt>Promo {promo.toUpperCase()} (−10%)</dt><dd className="font-bold">−{fmt(t.discount)}</dd></div>}
