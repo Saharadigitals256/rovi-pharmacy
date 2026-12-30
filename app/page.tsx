@@ -7,9 +7,9 @@ import { ProductCard, Slider, MapBlock } from "@/components/ui";
 import { BadgeCheck, ChevronLeft, ChevronRight, Lock, MapPin, MessageCircle, Stethoscope, Store, Zap } from "lucide-react";
 
 const SLIDES = [
-  { title: "Your Health. Your Pharmacy. Just a Click Away.", sub: "Genuine medicines & health products in Makurdi — order online, pick up in store or get home delivery.", cta: "Shop now", href: "/shop", bg: "from-rovi-900 to-rovi-600" },
-  { title: "Not sure what to take? Ask a pharmacist first.", sub: "Talk to a Rovi pharmaceutical consultant for general medicine guidance, or request a callback.", cta: "Talk to a Pharmacist", href: "#consult", bg: "from-rovi-800 to-teal-600" },
-  { title: "Flash Sales + QR Pickup", sub: "Daily deals, then collect fast with your QR pickup ticket at 13 or 29 Iorkyaa Ako Street.", cta: "See today's deals", href: "/shop?sort=deals", bg: "from-red-700 to-rovi-800" },
+  { title: "Your Health. Your Pharmacy. Just a Click Away.", sub: "Genuine medicines & health products in Makurdi — order online, pick up in store or get home delivery.", cta: "Shop now", href: "/shop", bg: "from-rovi-900 to-rovi-600", img: "/hero/slide-1.jpg", alt: "Rovi Pharmacy building, Makurdi", pos: "center" },
+  { title: "Not sure what to take? Ask a pharmacist first.", sub: "Talk to a Rovi pharmaceutical consultant for general medicine guidance, or request a callback.", cta: "Talk to a Pharmacist", href: "#consult", bg: "from-rovi-800 to-teal-600", img: "/hero/slide-2.jpg", alt: "Rovi pharmacist at the consultation counter", pos: "center 30%" },
+  { title: "Flash Sales + QR Pickup", sub: "Daily deals, then collect fast with your QR pickup ticket at 13 or 29 Iorkyaa Ako Street.", cta: "See today's deals", href: "/shop?sort=deals", bg: "from-red-700 to-rovi-800", img: "/hero/slide-3.jpg", alt: "Pharmacist handing medicine to a customer at pickup", pos: "center 35%" },
 ];
 
 function Hero() {
@@ -26,16 +26,24 @@ function Hero() {
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onTouchStart={e => { touchX.current = e.touches[0].clientX; setPaused(true); }}
       onTouchEnd={e => { if (touchX.current !== null) { const d = e.changedTouches[0].clientX - touchX.current; if (Math.abs(d) > 40) setI(v => (v + (d < 0 ? 1 : SLIDES.length - 1)) % SLIDES.length); } touchX.current = null; }}>
-      <div className="p-5 pr-12 sm:p-10 max-w-xl min-w-0">
-        <h1 className="text-2xl sm:text-4xl font-black leading-tight break-words">{s.title}</h1>
-        <p className="mt-3 text-mint">{s.sub}</p>
+      {SLIDES.map((sl, d) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={sl.img} src={sl.img} alt={sl.alt} width={1600} height={900} loading={d === 0 ? "eager" : "lazy"}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${d === i ? "opacity-100" : "opacity-0"}`}
+          style={{ objectPosition: sl.pos }} aria-hidden={d !== i} />
+      ))}
+      <div className="absolute inset-0 bg-gradient-to-r from-rovi-950/85 via-rovi-900/65 to-rovi-900/25" aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/15" aria-hidden="true" />
+      <div className="relative z-10 p-5 pr-12 sm:p-10 max-w-xl min-w-0">
+        <h1 className="text-2xl sm:text-4xl font-black leading-tight break-words [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]">{s.title}</h1>
+        <p className="mt-3 text-mint [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">{s.sub}</p>
         {s.href === "#consult"
           ? <button onClick={() => window.dispatchEvent(new Event("rovi-consult"))} className="mt-5 bg-white text-rovi-900 font-black px-6 py-3 rounded-lg hover:scale-105 active:scale-95 transition">{s.cta}</button>
           : <Link href={s.href} className="inline-block mt-5 bg-white text-rovi-900 font-black px-6 py-3 rounded-lg hover:scale-105 active:scale-95 transition">{s.cta}</Link>}
       </div>
-      <button aria-label="Previous slide" onClick={() => setI(v => (v + SLIDES.length - 1) % SLIDES.length)} className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-rovi-900 grid place-items-center hover:scale-110 transition"><ChevronLeft className="w-5 h-5" /></button>
-      <button aria-label="Next slide" onClick={() => setI(v => (v + 1) % SLIDES.length)} className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-rovi-900 grid place-items-center hover:scale-110 transition"><ChevronRight className="w-5 h-5" /></button>
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+      <button aria-label="Previous slide" onClick={() => setI(v => (v + SLIDES.length - 1) % SLIDES.length)} className="absolute z-10 left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-rovi-900 grid place-items-center hover:scale-110 transition"><ChevronLeft className="w-5 h-5" /></button>
+      <button aria-label="Next slide" onClick={() => setI(v => (v + 1) % SLIDES.length)} className="absolute z-10 right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-rovi-900 grid place-items-center hover:scale-110 transition"><ChevronRight className="w-5 h-5" /></button>
+      <div className="absolute z-10 bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
         {SLIDES.map((_, d) => <button key={d} aria-label={`Slide ${d + 1}`} onClick={() => setI(d)} className={`h-2.5 rounded-full transition-all ${d === i ? "w-7 bg-white" : "w-2.5 bg-white/50"}`} />)}
       </div>
     </div>
