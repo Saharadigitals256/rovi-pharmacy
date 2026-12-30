@@ -1,0 +1,164 @@
+"use client";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { CATEGORIES } from "@/lib/products";
+import { useStore, fmt } from "@/lib/store";
+import { ProductCard, Slider, MapBlock } from "@/components/ui";
+
+const SLIDES = [
+  { title: "Your Health. Your Pharmacy. Just a Click Away.", sub: "Genuine medicines & health products in Makurdi — order online, pick up in store or get home delivery.", cta: "Shop now", href: "/shop", bg: "from-rovi-900 to-rovi-600" },
+  { title: "Not sure what to take? Ask a pharmacist first.", sub: "Talk to a Rovi pharmaceutical consultant for general medicine guidance, or request a callback.", cta: "Talk to a Pharmacist", href: "#consult", bg: "from-rovi-800 to-teal-600" },
+  { title: "Flash Sales + QR Pickup", sub: "Daily deals, then collect fast with your QR pickup ticket at 13 or 29 Iorkyaa Ako Street.", cta: "See today's deals", href: "/shop?sort=deals", bg: "from-red-700 to-rovi-800" },
+];
+
+function Hero() {
+  const [i, setI] = useState(0); const [paused, setPaused] = useState(false);
+  const touchX = useRef<number | null>(null);
+  useEffect(() => {
+    if (paused) return;
+    const t = setInterval(() => setI(v => (v + 1) % SLIDES.length), 5000);
+    return () => clearInterval(t);
+  }, [paused]);
+  const s = SLIDES[i];
+  return (
+    <div className={`relative flex-1 rounded-2xl overflow-hidden bg-gradient-to-br ${s.bg} text-white min-h-[300px] flex items-center transition-shadow hover:shadow-2xl`}
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onTouchStart={e => { touchX.current = e.touches[0].clientX; setPaused(true); }}
+      onTouchEnd={e => { if (touchX.current !== null) { const d = e.changedTouches[0].clientX - touchX.current; if (Math.abs(d) > 40) setI(v => (v + (d < 0 ? 1 : SLIDES.length - 1)) % SLIDES.length); } touchX.current = null; }}>
+      <div className="p-6 sm:p-10 max-w-xl">
+        <h1 className="text-3xl sm:text-4xl font-black leading-tight">{s.title}</h1>
+        <p className="mt-3 text-mint">{s.sub}</p>
+        {s.href === "#consult"
+          ? <button onClick={() => window.dispatchEvent(new Event("rovi-consult"))} className="mt-5 bg-white text-rovi-900 font-black px-6 py-3 rounded-lg hover:scale-105 active:scale-95 transition">{s.cta}</button>
+          : <Link href={s.href} className="inline-block mt-5 bg-white text-rovi-900 font-black px-6 py-3 rounded-lg hover:scale-105 active:scale-95 transition">{s.cta}</Link>}
+      </div>
+      <button aria-label="Previous slide" onClick={() => setI(v => (v + SLIDES.length - 1) % SLIDES.length)} className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-rovi-900 font-black hover:scale-110 transition">‹</button>
+      <button aria-label="Next slide" onClick={() => setI(v => (v + 1) % SLIDES.length)} className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-rovi-900 font-black hover:scale-110 transition">›</button>
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+        {SLIDES.map((_, d) => <button key={d} aria-label={`Slide ${d + 1}`} onClick={() => setI(d)} className={`h-2.5 rounded-full transition-all ${d === i ? "w-7 bg-white" : "w-2.5 bg-white/50"}`} />)}
+      </div>
+    </div>
+  );
+}
+
+function FlashSales() {
+  const { products } = useStore();
+  const deals = useMemo(() => products.filter(p => p.compareAt).sort((a, b) => (1 - b.price / b.compareAt!) - (1 - a.price / a.compareAt!)).slice(0, 12), [products]);
+  const [left, setLeft] = useState("");
+  useEffect(() => {
+    const tick = () => {
+      const now = new Date(); const end = new Date(now); end.setHours(23, 59, 59, 999);
+      const ms = Math.max(0, end.getTime() - now.getTime());
+      const h = Math.floor(ms / 3.6e6), m = Math.floor(ms % 3.6e6 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
+      setLeft(`${String(h).padStart(2, "0")}h : ${String(m).padStart(2, "0")}m : ${String(s).padStart(2, "0")}s`);
+    };
+    tick(); const t = setInterval(tick, 1000); return () => clearInterval(t);
+  }, []);
+  const ref = useRef<HTMLDivElement>(null);
+  return (
+    <section className="rounded-2xl overflow-hidden my-6 bg-white border border-gray-200 hover:shadow-xl transition-shadow">
+      <div className="bg-red-600 text-white flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
+        <h2 className="font-black text-lg">⚡ Flash Sales</h2>
+        <span className="text-sm font-bold">Ends in {left}</span>
+        <Link href="/shop?sort=deals" className="ml-auto text-sm font-bold underline hover:text-yellow-200">See all deals ›</Link>
+        <div className="flex gap-2">
+          <button aria-label="Slide Flash Sales left" onClick={() => ref.current?.scrollBy({ left: -640, behavior: "smooth" })} className="w-8 h-8 rounded-full bg-white text-red-700 font-black hover:scale-110 transition">‹</button>
+          <button aria-label="Slide Flash Sales right" onClick={() => ref.current?.scrollBy({ left: 640, behavior: "smooth" })} className="w-8 h-8 rounded-full bg-white text-red-700 font-black hover:scale-110 transition">›</button>
+        </div>
+      </div>
+      <div ref={ref} className="flex gap-3 overflow-x-auto scroll-smooth p-4 snap-x">
+        {deals.map(p => {
+          const stock = p.stockHighLevel + p.stockPlaza;
+          const pct = Math.min(95, Math.max(8, 100 - stock));
+          return (
+            <div key={p.slug} className="w-52 shrink-0 snap-start">
+              <ProductCard p={p} />
+              <div className="mt-2">
+                <div className="h-2 rounded-full bg-orange-100 overflow-hidden"><div className="h-full bg-orange-500 rounded-full" style={{ width: pct + "%" }} /></div>
+                <div className="text-[11px] font-bold text-orange-700 mt-1">{stock} items left</div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  const { products } = useStore();
+  const byPop = useMemo(() => [...products].sort((a, b) => b.popularity - a.popularity), [products]);
+  const wellness = products.filter(p => ["Vitamins & Supplements", "Beauty & Wellness"].includes(p.category));
+  const newArrivals = useMemo(() => [...products].reverse().slice(0, 12), [products]);
+  const alsoViewed = byPop.slice(12, 24);
+  const catImage = (c: string) => products.find(p => p.category === c)?.image || "";
+  return (
+    <div className="max-w-7xl mx-auto px-3 sm:px-4">
+      <div className="flex gap-4 mt-4">
+        <aside className="hidden lg:block w-60 shrink-0 bg-white rounded-2xl border border-gray-200 p-3 h-fit hover:shadow-xl transition-shadow">
+          <h2 className="font-black text-rovi-950 px-2 pb-2">Categories</h2>
+          {CATEGORIES.map(c => (
+            <Link key={c} href={`/shop?category=${encodeURIComponent(c)}`} className="flex justify-between px-2 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:bg-rovi-50 hover:text-rovi-800 hover:translate-x-1 transition">
+              <span>{c}</span><span className="text-gray-400">›</span>
+            </Link>
+          ))}
+        </aside>
+        <Hero />
+        <div className="hidden xl:flex flex-col gap-4 w-64 shrink-0">
+          <button onClick={() => window.dispatchEvent(new Event("rovi-consult"))} className="flex-1 text-left bg-mint rounded-2xl p-5 transition hover:shadow-xl hover:-translate-y-1">
+            <div className="text-3xl">🩺</div><div className="font-black text-rovi-950 mt-1">Talk to a Pharmacist</div>
+            <p className="text-sm text-gray-700">Need help choosing? Chat now or request a callback.</p>
+          </button>
+          <Link href="/locations" className="flex-1 bg-white border border-gray-200 rounded-2xl p-5 transition hover:shadow-xl hover:-translate-y-1">
+            <div className="text-3xl">📍</div><div className="font-black text-rovi-950 mt-1">2 Makurdi Branches</div>
+            <p className="text-sm text-gray-700">13 & 29 Iorkyaa Ako Street, High Level. Open 7 AM–11 PM daily.</p>
+          </Link>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
+        {[["✓", "Genuine Products", "Sourced from registered suppliers"], ["🔒", "Secure Payments", "Demo checkout on this proposal"], ["🏪", "Store Pickup", "QR ticket, fast collection"], ["💬", "Professional Support", "Pharmacist guidance daily"]].map(([icon, t, s]) => (
+          <div key={t} className="bg-white rounded-2xl border border-gray-200 p-4 transition hover:shadow-xl hover:-translate-y-1">
+            <div className="text-2xl">{icon}</div><div className="font-black text-rovi-950 text-sm mt-1">{t}</div><p className="text-xs text-gray-600">{s}</p>
+          </div>
+        ))}
+      </div>
+
+      <FlashSales />
+
+      <section className="bg-white rounded-2xl border border-gray-200 p-5 my-6 hover:shadow-xl transition-shadow">
+        <h2 className="text-xl font-black text-rovi-950 text-center">Shop by Category</h2>
+        <div className="flex flex-wrap justify-center gap-4 mt-4">
+          {CATEGORIES.map(c => (
+            <Link key={c} href={`/shop?category=${encodeURIComponent(c)}`} className="group w-32 text-center">
+              <span className="block bg-rovi-50 rounded-2xl border border-gray-200 overflow-hidden transition group-hover:shadow-xl group-hover:-translate-y-1">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={catImage(c)} alt={c} className="w-full h-24 object-contain p-2 transition duration-300 group-hover:scale-110" loading="lazy" />
+              </span>
+              <span className="block text-xs font-bold text-gray-700 mt-2 group-hover:text-rovi-800">{c}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <Slider title="Top Selling Items" products={byPop.slice(0, 12)} dark />
+      <Slider title="Wellness Picks" products={wellness} mint />
+      <Slider title="New Arrivals" products={newArrivals} dark />
+      <Slider title="Customers Also Viewed" products={alsoViewed} mint />
+
+      <section className="bg-rovi-900 text-white rounded-2xl p-6 sm:p-8 my-6 flex flex-wrap items-center gap-4 hover:shadow-2xl transition-shadow">
+        <div className="flex-1 min-w-[240px]">
+          <h2 className="text-2xl font-black">Need help with a medicine?</h2>
+          <p className="text-mint mt-1">Our pharmaceutical consultant can explain general medicine questions and arrange a callback. Prescription items are verified by a pharmacist before collection.</p>
+        </div>
+        <button onClick={() => window.dispatchEvent(new Event("rovi-consult"))} className="bg-white text-rovi-900 font-black px-6 py-3 rounded-lg hover:scale-105 active:scale-95 transition">Talk to a Pharmacist</button>
+      </section>
+
+      <section className="my-6">
+        <h2 className="text-xl font-black text-rovi-950 mb-3">Visit Us in Makurdi</h2>
+        <MapBlock />
+      </section>
+      <p className="text-xs text-gray-500 pb-4">Demo proposal catalogue: {products.length} products. Prices from {fmt(Math.min(...products.map(p => p.price)))} are demo values to be confirmed with Rovi Pharmacy before launch.</p>
+    </div>
+  );
+}
